@@ -1,0 +1,32 @@
+# Data
+data/raw/
+data/processed/
+
+# Results artifacts (keep dirs, ignore large files)
+results/**/*.pt
+results/**/*.bin
+results/**/*.safetensors
+results/**/checkpoint-*/
+
+# Model caches
+*.pt
+*.bin
+*.safetensors
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Virtualenv
+.venv/
+venv/
+
+# Env / secrets
+.env
+
+# OS
+.DS_Store
+.claude/

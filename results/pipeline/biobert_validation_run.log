@@ -1,0 +1,45 @@
+### biobert greedy ###
+INFO pipeline processed 25/100
+INFO pipeline processed 50/100
+INFO pipeline processed 75/100
+INFO pipeline processed 100/100
+Wrote 100 predictions to /Users/zubincarvalho/soapnotegenerator/results/pipeline/validation_biobert_greedy_predictions.json
+Evaluate with: python scripts/evaluate.py --predictions /Users/zubincarvalho/soapnotegenerator/results/pipeline/validation_biobert_greedy_predictions.json --split validation
+
+=== Metrics for results/pipeline/validation_biobert_greedy_predictions.json (validation) ===
+ROUGE-L overall: 0.2783
+  ROUGE-L S: 0.2768
+  ROUGE-L O: 0.0081
+  ROUGE-L A: 0.0058
+  ROUGE-L P: 0.0000
+BERTScore F1: 0.8831
+Section accuracy overall: 0.8906
+  Section acc S: 0.9943
+  Section acc O: 0.1429
+  Section acc A: 0.1000
+  Section acc P: 0.0000
+
+Wrote metrics to results/pipeline/validation_biobert_greedy_metrics.json
+### biobert beam ###
+INFO pipeline processed 25/100
+INFO pipeline processed 50/100
+INFO pipeline processed 75/100
+INFO pipeline processed 100/100
+Wrote 100 predictions to /Users/zubincarvalho/soapnotegenerator/results/pipeline/validation_biobert_beam_predictions.json
+Evaluate with: python scripts/evaluate.py --predictions /Users/zubincarvalho/soapnotegenerator/results/pipeline/validation_biobert_beam_predictions.json --split validation
+
+=== Metrics for results/pipeline/validation_biobert_beam_predictions.json (validation) ===
+ROUGE-L overall: 0.2784
+  ROUGE-L S: 0.2768
+  ROUGE-L O: 0.0081
+  ROUGE-L A: 0.0000
+  ROUGE-L P: 0.0000
+BERTScore F1: 0.8831
+Section accuracy overall: 0.8880
+  Section acc S: 0.9971
+  Section acc O: 0.1429
+  Section acc A: 0.0000
+  Section acc P: 0.0000
+
+Wrote metrics to results/pipeline/validation_biobert_beam_metrics.json
+### BIOBERT PIPELINE DONE ###

@@ -1,0 +1,57 @@
+### tfidf greedy ###
+INFO pipeline processed 25/100
+INFO pipeline processed 50/100
+INFO pipeline processed 75/100
+INFO pipeline processed 100/100
+Wrote 100 predictions to /Users/zubincarvalho/soapnotegenerator/results/pipeline/validation_tfidf_greedy_predictions.json
+Evaluate with: python scripts/evaluate.py --predictions /Users/zubincarvalho/soapnotegenerator/results/pipeline/validation_tfidf_greedy_predictions.json --split validation
+INFO Using default tokenizer.
+WARNING Matplotlib is building the font cache; this may take a moment.
+INFO Failed to extract font properties from /System/Library/Fonts/Apple Color Emoji.ttc: Non-scalable fonts are not supported
+INFO Failed to extract font properties from /System/Library/PrivateFrameworks/FontServices.framework/Resources/Reserved/PingFangUI.ttc: FT_Open_Face (ft2font.cpp line 200) failed with error 0x02: unknown file format
+INFO Failed to extract font properties from /System/Library/Fonts/LastResort.otf: tuple indices must be integers or slices, not str
+INFO Failed to extract font properties from /System/Library/Fonts/Supplemental/NISC18030.ttf: Non-scalable fonts are not supported
+INFO generated new fontManager
+Some weights of RobertaModel were not initialized from the model checkpoint at roberta-large and are newly initialized: ['roberta.pooler.dense.bias', 'roberta.pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+
+=== Metrics for results/pipeline/validation_tfidf_greedy_predictions.json (validation) ===
+ROUGE-L overall: 0.2784
+  ROUGE-L S: 0.2805
+  ROUGE-L O: 0.0081
+  ROUGE-L A: 0.0372
+  ROUGE-L P: 0.0045
+BERTScore F1: 0.8831
+Section accuracy overall: 0.8957
+  Section acc S: 0.9971
+  Section acc O: 0.1429
+  Section acc A: 0.1000
+  Section acc P: 0.0588
+
+Wrote metrics to results/pipeline/validation_tfidf_greedy_metrics.json
+### tfidf beam ###
+INFO pipeline processed 25/100
+INFO pipeline processed 50/100
+INFO pipeline processed 75/100
+INFO pipeline processed 100/100
+Wrote 100 predictions to /Users/zubincarvalho/soapnotegenerator/results/pipeline/validation_tfidf_beam_predictions.json
+Evaluate with: python scripts/evaluate.py --predictions /Users/zubincarvalho/soapnotegenerator/results/pipeline/validation_tfidf_beam_predictions.json --split validation
+INFO Using default tokenizer.
+Some weights of RobertaModel were not initialized from the model checkpoint at roberta-large and are newly initialized: ['roberta.pooler.dense.bias', 'roberta.pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+
+=== Metrics for results/pipeline/validation_tfidf_beam_predictions.json (validation) ===
+ROUGE-L overall: 0.2785
+  ROUGE-L S: 0.2804
+  ROUGE-L O: 0.0081
+  ROUGE-L A: 0.0372
+  ROUGE-L P: 0.0045
+BERTScore F1: 0.8829
+Section accuracy overall: 0.8982
+  Section acc S: 1.0000
+  Section acc O: 0.1429
+  Section acc A: 0.1000
+  Section acc P: 0.0588
+
+Wrote metrics to results/pipeline/validation_tfidf_beam_metrics.json
+### TFIDF PIPELINE DONE ###

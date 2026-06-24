@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Margin — SOAP note drafting</title>
+  <meta name="description" content="Draft structured Subjective, Objective, Assessment, and Plan notes from a patient encounter." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#intake">Skip to encounter form</a>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span class="brand__name">Margin</span>
+      <span class="brand__sub">SOAP note drafting</span>
+    </div>
+    <div class="topbar__status">
+      <span class="status" id="status" role="status" aria-live="polite">
+        <span class="status__dot status__dot--loading" id="status-dot" aria-hidden="true"></span>
+        <span class="status__text" id="status-text">Starting model</span>
+      </span>
+      <span class="tag">Demo</span>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left: encounter intake -->
+    <section class="intake" id="intake" aria-labelledby="intake-title">
+      <h1 class="panel-title" id="intake-title">Encounter</h1>
+      <p class="panel-lede">Enter what was observed during the visit. The draft follows the SOAP structure.</p>
+
+      <form id="encounter-form" novalidate>
+        <fieldset class="field-group">
+          <legend class="field-group__legend">Patient context</legend>
+          <div class="grid grid--two">
+            <div class="field">
+              <label for="age">Age</label>
+              <input type="number" id="age" name="age" min="0" max="120" inputmode="numeric" placeholder="54" />
+            </div>
+            <div class="field">
+              <label for="sex">Sex</label>
+              <select id="sex" name="sex">
+                <option value="">Unspecified</option>
+                <option value="female">Female</option>
+                <option value="male">Male</option>
+                <option value="intersex">Intersex</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="chief_complaint">Chief complaint</label>
+            <input type="text" id="chief_complaint" name="chief_complaint" placeholder="Productive cough and low-grade fever for five days" />
+          </div>
+          <div class="field">
+            <label for="visit_type">Visit type</label>
+            <select id="visit_type" name="visit_type">
+              <option value="">Select</option>
+              <option value="new patient">New patient</option>
+              <option value="follow-up" selected>Follow-up</option>
+              <option value="acute visit">Acute visit</option>
+              <option value="annual physical">Annual physical</option>
+              <option value="telehealth">Telehealth</option>
+            </select>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="notes">Encounter notes</label>
+          <textarea id="notes" name="notes" rows="9" placeholder="Patient reports a cough productive of yellow sputum since Monday, with subjective fevers to 100.8F. Denies chest pain or shortness of breath. Taking acetaminophen with partial relief. On exam, scattered coarse crackles at the right base. No respiratory distress."></textarea>
+          <p class="field__hint">Free text or Doctor/Patient dialogue both work.</p>
+        </div>
+
+        <div class="field">
+          <label for="vitals">Vitals and labs <span class="field__optional">optional</span></label>
+          <textarea id="vitals" name="vitals" rows="3" placeholder="T 100.6F, HR 92, BP 128/78, RR 18, SpO2 97% on room air. CBC pending."></textarea>
+        </div>
+
+        <fieldset class="field-group">
+          <legend class="field-group__legend">Detail</legend>
+          <div class="segmented" role="radiogroup" aria-label="Level of detail">
+            <label class="segmented__option">
+              <input type="radio" name="tone" value="concise" />
+              <span>Concise</span>
+            </label>
+            <label class="segmented__option">
+              <input type="radio" name="tone" value="standard" checked />
+              <span>Standard</span>
+            </label>
+            <label class="segmented__option">
+              <input type="radio" name="tone" value="detailed" />
+              <span>Detailed</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="actions">
+          <button type="submit" class="btn btn--primary" id="generate-btn">Generate SOAP note</button>
+          <button type="button" class="btn btn--ghost" id="clear-btn">Clear encounter</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Right: generated note -->
+    <section class="note" aria-labelledby="note-title">
+      <div class="note__head">
+        <h2 class="panel-title" id="note-title">SOAP note</h2>
+        <button type="button" class="btn btn--quiet" id="copy-btn" disabled>Copy note</button>
+      </div>
+
+      <div class="note__surface" aria-live="polite">
+        <!-- Empty state -->
+        <div class="state state--empty" id="state-empty">
+          <div class="state__rule" aria-hidden="true"></div>
+          <p class="state__msg">Enter the encounter details to draft a structured SOAP note.</p>
+        </div>
+
+        <!-- Loading state -->
+        <div class="state state--loading" id="state-loading" hidden>
+          <div class="loader" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <p class="state__msg">Drafting note from the encounter.</p>
+        </div>
+
+        <!-- Error state -->
+        <div class="state state--error" id="state-error" hidden role="alert">
+          <p class="state__msg" id="error-msg">The note could not be generated. Check the encounter details and try again.</p>
+          <button type="button" class="btn btn--ghost" id="retry-btn">Try again</button>
+        </div>
+
+        <!-- Result: the chart document -->
+        <article class="chart" id="chart" hidden>
+          <header class="chart__meta">
+            <span class="chart__patient" id="chart-patient">Patient</span>
+            <span class="chart__stamp" id="chart-stamp">—</span>
+          </header>
+          <div class="chart__body" id="chart-body"></div>
+          <footer class="chart__foot">
+            <span class="chart__note">Draft generated by the SOAP pipeline. Review before clinical use.</span>
+          </footer>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <template id="section-template">
+    <section class="soap" aria-labelledby="">
+      <div class="soap__tab" aria-hidden="true"></div>
+      <div class="soap__content">
+        <h3 class="soap__label"></h3>
+        <p class="soap__text"></p>
+      </div>
+    </section>
+  </template>
+
+  <script src="config.js"></script>
+  <script src="samples.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

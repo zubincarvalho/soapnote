@@ -1,0 +1,15 @@
+INFO sweep subset: 20 dialogues (17 O/A/P, 3 S)
+INFO greedy overall routing acc 0.3939
+INFO beam K=4 lambda=0.00 overall routing acc 0.3939
+INFO beam K=4 lambda=0.50 overall routing acc 0.3939
+INFO beam K=4 lambda=2.00 overall routing acc 0.3939
+
+=== Routing tuning (tfidf, 20 dialogues) ===
+  config                    overall      S      O      A      P
+  greedy                     0.3939  1.000  0.143  0.100  0.059
+  beam K=4 lambda=0.0        0.3939  1.000  0.143  0.100  0.059
+  beam K=4 lambda=0.5        0.3939  1.000  0.143  0.100  0.059
+  beam K=4 lambda=2.0        0.3939  1.000  0.143  0.100  0.059
+
+Best: greedy (overall acc 0.3939)
+Wrote /Users/zubincarvalho/soapnotegenerator/results/pipeline/routing_tuning_tfidf.json

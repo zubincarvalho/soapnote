@@ -1,0 +1,12 @@
+INFO flan epoch 1 loss 2.4961
+INFO flan epoch 2 loss 2.1788
+INFO flan epoch 3 loss 2.0012
+INFO saved FLAN-T5 generator to /Users/zubincarvalho/soapnotegenerator/results/generation/flan_t5
+/Users/zubincarvalho/soapnotegenerator/.venv/lib/python3.11/site-packages/transformers/generation/utils.py:1513: UserWarning: The operator 'aten::isin.Tensor_Tensor_out' is not currently supported on the MPS backend and will fall back to run on the CPU. This may have performance implications. (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/aten/src/ATen/mps/MPSFallback.mm:13.)
+  if eos_token_id is not None and torch.isin(elements=eos_token_id, test_elements=pad_token_id).any():
+Training generator on 1201 section pairs
+
+Sample generation (S):
+The patient is a 76-year-old white female with hypertension, osteoarthritis, osteoporosis, hypothyroidism, allergic rhinitis and kidney stones. She has had no fevers, chills, cough, congestion, nausea, vomiting, chest pain, chest pressure.
+
+Saved generator to /Users/zubincarvalho/soapnotegenerator/results/generation/flan_t5

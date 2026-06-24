@@ -1,0 +1,1882 @@
+{
+  "split": "validation",
+  "method": "biobert_beam",
+  "predictions": [
+    {
+      "id": "0",
+      "sections": {
+        "S": "The patient is a 62-year-old female who has had low back pain for about 8 years. She was referred to PPT for treatment of her low back pain. She was referred to PPT for treatment of her low back pain. She was referred to PPT for treatment of her low back pain. She was referred to PPT for treatment of her low back pain. She was referred to PPT for treatment of her low back pain. She was referred to PPT for treatment of her low back pain. She was referred to PPT for treatment of her low back pain. She was referred to PPT for treatment of her low back pain. She was referred to PPT for treatment of her low back pain. She was referred to PPT for treatment of her low back pain. She was referred to PPT for treatment of her low back pain. She was referred to PPT for treatment of her low back pain. She was referred to PPT for treatment of her low back pain. She was referred to PPT for treatment of her low back pain. She was referred to PPT for treatment of her low back pain. She was referred to PPT",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "1",
+      "sections": {
+        "S": "The patient presents today with a rash on her upper arms and torso. It started a day or two ago. There is no itchiness to the area. There is no episodes of shortness of breath or wheezing. There is no swelling of the lips, tongue, or throat. There is no nausea or headaches. The patient has not applied any medication to the rash.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "2",
+      "sections": {
+        "S": "Unremarkable.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "3",
+      "sections": {
+        "S": "Accutane.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "4",
+      "sections": {
+        "S": "Noncontributory.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "5",
+      "sections": {
+        "S": "The patient was born at 32 weeks gestation. He was 4 pounds and 11 ounces. He was placed in an incubator for 3 weeks. He had jaundice but they did not give any treatment for it.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "6",
+      "sections": {
+        "S": "Noncontributory.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "7",
+      "sections": {
+        "S": "Back pain.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "8",
+      "sections": {
+        "S": "Mister XYZ is on methadone maintenance. He lives with a roommate.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "9",
+      "sections": {
+        "S": "The patient is a 57-year-old female who has had bunion removal surgery 13 years ago. She has a bunion on both feet. She has a right foot worse than the left. She has some pain here and there. She has some deformity in the second and third toes of the left foot as well. She has some arthritis in these toes. She works in the hospital. She has to stand all day for work. She wears orthotics. She has some relief but is still in so much pain.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "10",
+      "sections": {
+        "S": "The patient was born at the Women's Hospital. She weighed 7 pounds 3 ounces at birth. No complications. She cleared all her screening tests.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "11",
+      "sections": {
+        "S": "He is a data operator for an ICT company. He does not smoke or drink.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "12",
+      "sections": {
+        "S": "The patient is going home with her son.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "13",
+      "sections": {
+        "S": "The patient is a 74-year-old male who moved to the Philippines from the Philippines. He has a green card and has a GCC. His apartment is not too far from there. He lives alone. He does not smoke or drink. He does smoke but does not use meth. He has a case manager who is making him go to counselling. He will get the notes to send to him.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "14",
+      "sections": {
+        "S": "The patient is a 62-year-old African-American who has diabetes, high blood pressure, and stroke in the year 2002. He has weakness on his right side and numbness in his legs. He has also had two heart attacks. He has a pacemaker. It shows that he came to us in 2000 for weakness and numbness in his legs. It was never gone. Instead, it has moved to his hands and areas above his knees. The symptoms are mostly like something is burning and numbness is still there. The main concern is that he has pain, but it is not that much of a concern. For the last six months, he cannot feel anything hot in his hands. Things slip out of his hand. He does not have any weakness as such, but it is just like that feeling of clumsiness and it's just lots of sensation. Sometimes he feels jerks in his body, mainly his shoulders and both hands. Has been for some time. It has been like forever but now he is noticing it more than before. No tremors. No neck pain. No, but as you might have noticed,",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "15",
+      "sections": {
+        "S": "Noncontributory.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "16",
+      "sections": {
+        "S": "The patient has left hip pain and shoulder pain. The patient has a history of leg swelling. The patient has no new skin lesions. The patient has no history of chest pain, shortness of breath, or hormonal imbalances. The patient has no history of vision and hearing problems. The patient has no history of chronic depression. The patient has no history of headaches. The patient has no history of thyroid dysfunction.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "17",
+      "sections": {
+        "S": "The patient lives at home with his parents. He is in fifth grade. He is in public school. He is not enrolled in special education.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "18",
+      "sections": {
+        "S": "The patient is a 59-year-old male who presents today with a history of lightheadedness and weakness. He states that he is losing his balance all the time. He states that he is losing his balance when he is trying to change positions like standing from sitting or getting up from the bed. He states that when he is trying to change his positions like standing from sitting or getting up from the bed it is happening. Normally sitting back down helps, but it is not completely gone for 15 to 30 minutes. He states that he is very shaky and weak. He is taking metoprolol, but it does not help with the sensation. He states that his blood pressure was up so they increased his dose of metoprolol for it. He states that all these symptoms are because of the increased dose of metoprolol.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "19",
+      "sections": {
+        "S": "Amoxicillin.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "20",
+      "sections": {
+        "S": "The patient is a frequent flyer. She suffers from bipolar disorder and anxiety. She is anemic and is not on iron supplements. She has had her tubes ligated.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "21",
+      "sections": {
+        "S": "She does not smoke. She does not drink alcohol. She is single. She works as a payroll representative. She used to work in jewelry business with chemical.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "22",
+      "sections": {
+        "S": "Unremarkable.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "23",
+      "sections": {
+        "S": "Cipro and Flagyl.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "24",
+      "sections": {
+        "S": "The patient is a 51-year-old female who has a right thumb problem. The patient states that she has a right thumb that locks up and moves out of nowhere. The patient states that she has seen someone about her thumb before. The patient states that she was diagnosed with stenosing tendinosis, which is trigger finger. The patient states that this is common for a 50-year-old female. The patient states that she will be releasing the A one pulley. She will explain the risks and benefits of the surgery and give it to her in writing. She will most likely agree to it.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "25",
+      "sections": {
+        "S": "The patient is a 23-year-old female who is a member of Overeaters Anonymous. She has a food journal with her. She is using calorie points from 26 to 30. She is exercising regularly. She is also going to Overeaters Anonymous. She has a sponsor who has told her to think about snacks that can help with her high blood sugar. She is feeling much better and has lost weight. She does not have any information on diabetic exchanges.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "26",
+      "sections": {
+        "S": "None.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "27",
+      "sections": {
+        "S": "Appendectomy, glaucoma surgery, gallbladder removed 10 years ago, partial colon resection due to colon cancer in 1963. No recurring episodes of colon cancer.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "28",
+      "sections": {
+        "S": "Cataract surgery on both eyes and knee replacement surgery on the left knee.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "29",
+      "sections": {
+        "S": "Cerebrovascular disease.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "30",
+      "sections": {
+        "S": "The patient is a 52-year-old female who is a patient of Dr. Jones. She is a patient of Dr. Jones. She is a patient of Dr. Jones. She is a patient of Dr. Jones. She is a patient of Dr. Jones. She is a patient of Dr. Jones. She is a patient of Dr. Jones. She is a patient of Dr. Jones. She is a patient of Dr. Jones. She is a patient of Dr. Jones. She is a patient of Dr. Jones. She is a patient of Dr. Jones. She is a patient of Dr. Jones. She is a patient of Dr. Jones. She is a patient of Dr. Jones. She is a patient of Dr. Jones. She is a patient of Dr. Jones. She is a patient of Dr. Jones. She is a patient of Dr. Jones. She is a patient of Dr. Jones. She is a patient of Dr. Jones. She is a patient of Dr. Jones. She is a patient of Dr. Jones. She is a patient of Dr. Jones. She is a",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "31",
+      "sections": {
+        "S": "None.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "32",
+      "sections": {
+        "S": "His father died of color cancer and thyroid cancer at age 52. He has seven siblings. One of his brothers died of stomach cancer at age 53 and another brother committed suicide. He has no other medical conditions.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "33",
+      "sections": {
+        "S": "",
+        "O": "",
+        "A": "The patient is referred to Siskin Rehab Hospital for physical therapy, occupational therapy and speech therapy. The patient coordinator at Siskin Rehab Hospital will give you a call within two days to see up your appointments. The patient needs to continue the Cipro for an additional two days only.",
+        "P": ""
+      },
+      "assignment": [
+        "A",
+        "A"
+      ]
+    },
+    {
+      "id": "34",
+      "sections": {
+        "S": "Mother died of stomach cancer at the age of 49. Father died at the age of 91.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "35",
+      "sections": {
+        "S": "Noncontributory.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S"
+      ]
+    },
+    {
+      "id": "36",
+      "sections": {
+        "S": "Positive for Sodium and Creatinine. Negative for thyroid levels. Positive for eKG. Positive for heart rate of 128/minute.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "37",
+      "sections": {
+        "S": "The patient has a lot of back pain and less of urine output. He has a lot of back pain and less of urine output. He has a lot of back pain and less of urine output. He has a lot of back pain and less of urine output. He has a lot of back pain and less of urine output. He has a lot of back pain and less of urine output. He has a lot of back pain and less of urine output. He has a lot of back pain and less of urine output. He has a lot of back pain and less of urine output. He has a lot of back pain and less of urine output. He has a lot of back pain and less of urine output. He has a lot of back pain and less of urine output. He has a lot of back pain and less of urine output. He has a lot of back pain and less of urine output. He has a lot of back pain and less of urine output. He has a lot of back pain and less of urine output. He has a lot of back pain and less of urine output. He has a lot of back pain and less of urine output. He has",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "38",
+      "sections": {
+        "S": "The patient's son is 58 years old and suffers from glaucoma, high cholesterol, high blood pressure, and RA. His eldest brother died at the age of 92 due to old age and his two younger brothers died in their 70s after a long battle with Parkinson disease. His mother and father died in their mid-80s from old age.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "39",
+      "sections": {
+        "S": "The patient is a 41-year-old male who works as a cook at a coffee shop. He is a friend of the patient. He is a friend of the patient. He is a cook at the coffee shop. He is a friend of the patient. The patient is a 41-year-old male who works as a cook at the coffee shop. He is a friend of the patient. He is a cook at the coffee shop. He is a friend of the patient. The patient is a 41-year-old male who works as a cook at the coffee shop. He is a friend of the patient. The patient is a 41-year-old male who works as a cook at the coffee shop. He is a friend of the patient. The patient is a 41-year-old male who works as a cook at the coffee shop. He is a friend of the patient. The patient is a 41-year-old male who works as a cook at the coffee shop. He is a friend of the patient. The patient is a 41-year-old male who works as a cook at the coffee shop",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "40",
+      "sections": {
+        "S": "Family will help at home.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "41",
+      "sections": {
+        "S": "The patient has a history of high white blood cell count. The patient states that she has been having a lot of pain over the past several days. The patient states that she has been smoking cigs to help with the pain. The patient states that she has had a lot of trouble weaning off cigs for a while now. She has also been eating pretty bad. She has had a lot of trouble weaning off cigs for a while now. She has had a lot of trouble weaning off cigs for a while now. She has had a lot of trouble weaning off cigs for a while now. She has had a lot of trouble weaning off cigs for a while now. She has had a lot of trouble weaning off cigs for a while now. She has had a lot of trouble weaning off cigs for a while now. She has had a lot of trouble weaning off cigs for a while now. She has had a lot of trouble",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "42",
+      "sections": {
+        "S": "The patient is a nonsmoker. She is a nonsmoker. She is a nonsmoker. She is a nonsmoker. She is a nonsmoker. She is a nonsmoker. She is a nonsmoker. She is a nonsmoker. She is a nonsmoker. She is a nonsmoker. She is a nonsmoker. She is a nonsmoker. She is a nonsmoker. She is a nonsmoker. She is a nonsmoker. She is a nonsmoker. She is a nonsmoker. She is a nonsmoker. She is a nonsmoker. She is a nonsmoker. She is a nonsmoker. She is a nonsmoker. She is a nonsmoker. She is a nonsmoker. She is a nonsmoker. She is a",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "43",
+      "sections": {
+        "S": "The patient is a 29-year-old white male who was stung by a Yellow Jacket Wasp yesterday. He usually sees Dr. XYZ, but he is not available. He has been stung by a Yellow Jacket Wasp since he was in his early twenties. He usually just swells up like he is right now. He has never had any severe reactions before. He has never experienced anaphylaxis type reactions. He has never felt shortness of breath or throat closing up before. He has not felt anxious or a fast heartbeat after being stung. He has only had swelling in the areas he has been stung.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "44",
+      "sections": {
+        "S": "Dilaudid of 4 mg IMM.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "45",
+      "sections": {
+        "S": "He does not smoke cigarettes. He does drink alcohol and smokes weed from time to time.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "46",
+      "sections": {
+        "S": "He is a smoker. He smokes half a pack a day. He has been a smoker since he was 10 years old. He smokes two to three packs a day prior to starting Chantix.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "47",
+      "sections": {
+        "S": "",
+        "O": "",
+        "A": "Flagyl intravenously and Levaquin 500 mg daily.",
+        "P": ""
+      },
+      "assignment": [
+        "A",
+        "A"
+      ]
+    },
+    {
+      "id": "48",
+      "sections": {
+        "S": "Noncontributory.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "49",
+      "sections": {
+        "S": "The patient has a normal system.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "50",
+      "sections": {
+        "S": "Acticoat dressing daily and 8 hours out of the chair for pressure relief.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "51",
+      "sections": {
+        "S": "Substance abuse is a bad habit.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "52",
+      "sections": {
+        "S": "Noncontributory.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "53",
+      "sections": {
+        "S": "The patient is a 49-year-old female who presents to the office complaining of ear pain and headache for some time. The patient states that she is having difficulty hearing. She states that she has a pressure on the left side of her sinus causing tooth pain. She went to her dentist yesterday, but her teeth are fine. She denies any fever, cough, sore throat, or cold like symptoms. The patient denies any fever, cough, sore throat, or cold like symptoms. The patient denies any fever, cough, sore throat, or cold like symptoms. The patient denies any cough, sore throat, or cold like symptoms. The patient denies any fever, cough, sore throat, or cold like symptoms. The patient denies any ear pain, headache, or jaw pain. The patient denies any fever, cough, sore throat, or cold like symptoms. The patient denies any cough, sore throat, or cold like symptoms. The patient denies any ear pain, headache, or jaw pain. The patient denies any fever, cough, sore throat, or cold like symptoms. The patient denies any cough, sore throat, or cold like symptoms.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "54",
+      "sections": {
+        "S": "Psychiatrist thinks he is doing really well.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "55",
+      "sections": {
+        "S": "The patient is a 57-year-old female who has been having headaches every day for the last 6 months.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "56",
+      "sections": {
+        "S": "Mother died of lung cancer. Father had gout and blood clots. Sister had some sort of tumors removed from her stomach.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "57",
+      "sections": {
+        "S": "None.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "58",
+      "sections": {
+        "S": "Noncontributory.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "59",
+      "sections": {
+        "S": "The patient is a 53-year-old male who complains of hernia pain and lower extremity pain. He has a history of multiple atrial fibrillation, heart failure, and multiple bowel ischemia. He is currently taking Coumadin for his atrial fibrillation. He has a history of multiple bowel ischemia, heart failure, and multiple bowel ischemia. He is currently taking Coumadin for his atrial fibrillation. He has a history of multiple bowel ischemia, heart failure, and multiple bowel ischemia. He has a history of multiple atrial fibrillation, heart failure, and multiple bowel ischemia. He has a history of multiple atrial fibrillation, heart failure, and multiple bowel ischemia. He has a history of multiple atrial fibrillation, heart failure, and multiple bowel ischemia. He has a history of multiple atrial fibrillation, heart failure, and multiple bowel ischemia. He has a history of multiple atrial fibrillation, heart failure, and multiple bowel ischemia. He has a history of multiple",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "60",
+      "sections": {
+        "S": "Back and shoulder surgery three to four years ago. Appendectomy when he was a teenager.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "61",
+      "sections": {
+        "S": "The patient has a history of hay fever, eczema, sinus problems, and hives. She denies any history of melanoma, skin cancer, or psoriasis. She denies any family history of cancer. Her mother had mouth cancer. She denies smoking. She denies sunburns. She is taking benzoyl peroxide and Daypro.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "62",
+      "sections": {
+        "S": "The patient is a 59-year-old female who was seen by you on 19/06/2001. She had an incident on 4/06/2001 when she lifted many objects and experienced exacerbated symptoms. She is experiencing paresthesia, weakness, and pain in her upper extremities on the right side more than the left since then. She was referred for a cervical spine MRI. She is still experiencing all those things like pain and weakness, and believes that everything is coming down from her neck. She did some physical therapy. It was helping her with her neck pain. But this right hand is still feeling weak. It is difficult at times to open jars and open doors. Many times, I drop items. It is happening with both hands or one is more than the other. Right side is giving her more problems than the left. One more thing she noticed is that sometimes when she is sleeping in the night, she feels this sharp shooting pain and weakness. It goes down her left side of upper, I mean, whole hand and she feels scared after that. She is seeing Dr. X. He is trying to help her with that without surgery. His methods are good and it is helping her with her neck pain",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "63",
+      "sections": {
+        "S": "The patient has a shoulder issue. The patient does not have any heart, lung, stomach, hormonal issues. The patient does have a lateral side and back side cervical nerve problem. The patient has radiculopathy, which is focal.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "64",
+      "sections": {
+        "S": "Significant for major trauma surgery.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "65",
+      "sections": {
+        "S": "The patient is a 19-year-old male who was injured in a fight. He punched the other guy in the face or possibly his mouth. Later, he punched in a glass. It broke the glass and spilled all the drink. He thinks he got a cut as it was bleeding badly. He has three cuts in his right hand. When he came here in Emergency, his wound was clean and looked like somebody tried to fix his cut. He remembers that there was a navy corpsman who was very helpful; he cleaned his cut with the tap water. He also tried to close it up with gauze and superglue. He said it will stop bleeding, but nothing helped. They called for help and here he is in emergency.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "66",
+      "sections": {
+        "S": "The patient has a history of hay fever, eczema, sinus problems, and hives. Her mother has a type of cancer in her mouth. She has been screened for cancer. She does not have melanoma, skin cancers, or psoriasis. She has been sunburned. She is currently taking benzoyl peroxide and Daypro. She has never smoked.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "67",
+      "sections": {
+        "S": "She has had no surgeries in the past.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "68",
+      "sections": {
+        "S": "Noncontributory.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "69",
+      "sections": {
+        "S": "Noncontributory.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "70",
+      "sections": {
+        "S": "Noncontributory.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "71",
+      "sections": {
+        "S": "The patient is a two-day-old male with a history of headaches. He has had a couple of hours of headaches. He has no nausea, vomiting, vision changes, or vision changes. He has had some dizziness with the headaches. He has no chest pains or an irregular heartbeat. He has no numbness or tingling on any part of his body. He has no urine and feces. He has no blood or diarrhea.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "72",
+      "sections": {
+        "S": "High blood pressure, depression, and osteoporosis.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "73",
+      "sections": {
+        "S": "The patient lives with her husband. She is a nonsmoker. She is a nonsmoker. She is a nonsmoker. She is a nonsmoker. She is a nonsmoker. She is a nonsmoker. She is a nonsmoker. She is a nonsmoker. She is a nonsmoker. She is a nonsmoker. She is a nonsmoker. She is a nonsmoker. She is a nonsmoker. She is a nonsmoker. She is a nonsmoker. She is a nonsmoker. She is a nonsmoker. She is a nonsmoker. She is a nonsmoker. She is a nonsmoker. She is a nonsmoker. She is a nonsmoker. She is a nonsmoker. She is a nonsmoker. She is a nonsmo",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "74",
+      "sections": {
+        "S": "This is the first time she has brought this up to the doctor. She has been missing a lot of periods and is not sexually active. She has both ovaries, a uterus, and a cervix. She is not on any type of hormonal therapies.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "75",
+      "sections": {
+        "S": "The patient has had a history of atopic dermatitis since childhood.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "76",
+      "sections": {
+        "S": "Diabetes type II.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "77",
+      "sections": {
+        "S": "Noncontributory.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "78",
+      "sections": {
+        "S": "He used to smoke and drink. Quit smoking in 1992. Smoked 30 packs of cigarettes per year.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "79",
+      "sections": {
+        "S": "Loratadine Beclomethasone Nasal Fluticasone and Salmeterol Inhaled Montelukast Cephalexin Hydrocode.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "80",
+      "sections": {
+        "S": "Noncontributory.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "81",
+      "sections": {
+        "S": "The patient is a 58-year-old white male with a right knee that has been bothering him for years. He has had two arthroscopies of the knee. He has done conservative treatment with antiinflammatories, rest, and changes in activity. There has been no improvement. There is a complete collapse and wear of the lateral compartment and degenerative changes noted to the femoral sulcus. The patient is able to flex and extend the knee all the way. There is some laxity on both sides of the knee.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "82",
+      "sections": {
+        "S": "All systems are fine.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "83",
+      "sections": {
+        "S": "The patient is on Norflex 60 mg, Zofran 4 mg, morphine sulfate 4 mg. He is feeling better after a couple of hours.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "84",
+      "sections": {
+        "S": "Diarrhea and vomiting.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "85",
+      "sections": {
+        "S": "Noncontributory.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "86",
+      "sections": {
+        "S": "The patient has had thoughts of not wanting to be alive anymore but no plans of actually hurting herself. No other symptoms, such as chest pain or shortness of breath. No nausea or vomiting. No numbness, weakness, or tingling.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "87",
+      "sections": {
+        "S": "Left thigh wound.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "88",
+      "sections": {
+        "S": "No known drug intolerances.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "89",
+      "sections": {
+        "S": "The patient is a 17-year-old male who was involved in a fight at Juvie. He hurt his left elbow during the fight. He also has some left ankle pain. He does not have any chest or abdominal pain.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "90",
+      "sections": {
+        "S": "Nonsmoker.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "91",
+      "sections": {
+        "S": "",
+        "O": "The patient is a nonsmoker. The patient is a nonsmoker. The patient is a nonsmoker. The patient is a nonsmoker. The patient is a nonsmoker. The patient is a nonsmoker. The patient is a nonsmoker. The patient is a nonsmoker. The patient is a nonsmoker. The patient is a nonsmoker. The patient is a nonsmoker. The patient is a nonsmoker. The patient is a nonsmoker. The patient is a nonsmoker. The patient is a nonsmoker. The patient is a nonsmoker. The patient is a nonsmoker. The patient is a nonsmoker. The patient is a nonsmoker. The patient is a nonsmoker. The patient is a nonsmoker. The patient is a nonsmoker. The patient is a nonsmoker. The patient",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "id": "92",
+      "sections": {
+        "S": "Migraine.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "93",
+      "sections": {
+        "S": "Remeron and Ziac.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "94",
+      "sections": {
+        "S": "The patient's chart has been reviewed. There are no changes in his past medical history and family and social history.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "95",
+      "sections": {
+        "S": "Permanent pacemaker and removal of temporary internal pacemaker.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "96",
+      "sections": {
+        "S": "The patient is a one-year-old boy who has been doing well before today. He threw up at night and has been very nauseous. He has no fever, chills, or weakness. He has no coughing, sore throat, chest pain, or trouble breathing. He has no changes in his urination, maybe in color. He has no rash or rash.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "97",
+      "sections": {
+        "S": "No STN changes.",
+        "O": "",
+        "A": "The patient has a history of sinus tachycardia.",
+        "P": ""
+      },
+      "assignment": [
+        "A",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "98",
+      "sections": {
+        "S": "Unremarkable.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S"
+      ]
+    },
+    {
+      "id": "99",
+      "sections": {
+        "S": "Afib under control. Baby aspirin. Nexium 40 mg once a day.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    }
+  ]
+}
