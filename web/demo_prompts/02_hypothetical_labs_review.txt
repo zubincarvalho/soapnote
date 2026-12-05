@@ -1,0 +1,21 @@
+SCENARIO 2: HYPOTHETICAL LABS AND EXAM REVIEW, OBJECTIVE
+Made-up patient. A short conversation about lab results and exam findings, written in
+the MTS-Dialog style where one conversation covers one section. Its correct section is O.
+
+For the routing below, leave every field EMPTY except Encounter notes.
+
+Age:              leave empty
+Sex:              Unspecified
+Chief complaint:  leave empty
+Visit type:       Select, the empty option
+Vitals and labs:  leave empty
+Detail:           Standard
+Router:           Greedy first, then Viterbi, and compare the Routing panel
+
+----- Encounter notes, paste everything between the lines -----
+Doctor: I have your lab results here. Your A one C is eight point two, up from seven point six.
+Patient: Is that bad?
+Doctor: It's higher than we want. Your kidney function and potassium are normal, and your cholesterol panel shows an L D L of one forty.
+Patient: Okay.
+Doctor: On exam your blood pressure is one forty two over eighty eight and sensation is decreased in both feet.
+----- end -----

@@ -1,0 +1,32 @@
+SCENARIO 3: REAL MTS-DIALOG CONVERSATION, VALIDATION DIALOGUE 99
+A real dialogue from the MTS-Dialog validation split, which is public data, not a patient
+record from this project. The gold note for it is an ASSESSMENT section, so its gold
+SOAP section is A. On the validation run, greedy routed 0 of its 5 labeled utterances
+correctly and the structured router routed 5 of 5. See results/routing/ERRORS.md.
+
+For the routing to match the pipeline, leave every field EMPTY except Encounter notes.
+The other fields add extra lines that change what the router sees.
+
+Age:              leave empty
+Sex:              Unspecified
+Chief complaint:  leave empty
+Visit type:       Select, the empty option
+Vitals and labs:  leave empty
+Detail:           Standard
+Router:           Greedy first, then Viterbi or Vote, and compare the Routing panel
+
+----- Encounter notes, paste everything between the lines -----
+Doctor: I'm glad to hear that your Afib is under control. I'd like for you to start taking baby aspirin again.
+Patient: Should I continue taking Nexium?
+Doctor: Yes, I'd like you to also take Nexium forty M G once a day in order to reduce the risk of an upper G I bleed.
+Patient: Sounds good.
+Doctor: And I ask that you call me immediately if you notice coffee like grounds in your vomit or bloody stool.
+Patient: Okay.
+Doctor: If you have either of these symptoms, then we'll need to put a stop to aspirin.
+----- end -----
+
+Gold Assessment from the dataset, to read aloud for comparison:
+Chronic atrial fibrillation, the patient has been restarted back on aspirin 81 mg at the
+time of discharge. Aspirin should be continued with Nexium 40 mg once daily in order to
+prevent any future occurrence of upper GI bleed. If the patient has any occurrence of
+upper GI bleed such as coffee-ground emesis or melena then aspirin should be discontinued.

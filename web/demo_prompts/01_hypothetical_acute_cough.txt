@@ -1,0 +1,24 @@
+SCENARIO 1: HYPOTHETICAL ACUTE VISIT, PRODUCTIVE COUGH
+Made-up patient. Shows a full encounter with history, exam, impression and plan.
+
+Age:              54
+Sex:              Female
+Chief complaint:  Productive cough and low-grade fever for five days
+Visit type:       Acute visit
+Detail:           Standard
+Router:           Viterbi, then rerun with Greedy to compare the Routing panel
+
+----- Encounter notes, paste everything between the lines -----
+Doctor: What brings you in today?
+Patient: I've had a cough with yellow sputum since Monday and fevers up to 100.8.
+Doctor: Any chest pain or shortness of breath?
+Patient: No, none of that. I've been taking Tylenol and it helps a little.
+Doctor: On exam there are coarse crackles at the right lung base. No respiratory distress.
+Doctor: This looks like an acute lower respiratory infection, most likely viral.
+Doctor: Let's do fluids, rest and Tylenol for fever. If it isn't better in a week or you get short of breath, come back and we'll get a chest X-ray.
+Patient: Okay, that sounds good.
+----- end -----
+
+----- Vitals and labs -----
+T 100.6F, HR 92, BP 128/78, RR 18, SpO2 97% on room air
+----- end -----
