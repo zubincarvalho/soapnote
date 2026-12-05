@@ -68,6 +68,6 @@ Baseline for the success criteria: tfidf greedy macro F1 0.3698 and S precision 
 
 ## Merge, Session C
 
-- Merged `fall/t1-t2` and `fall/t3-t4` into `fall-router`. Session B had left T3 and T4 uncommitted, so Session C committed them on `fall/t3-t4` first. Before that commit, `scripts/fit_routing_model.py` was rerun and reproduced `results/routing/routing_model.json` byte for byte.
+- Merged `fall/t1-t2` and `fall/t3-t4` into `fall-router`. Session B had left T3 and T4 uncommitted, so Session C committed them on `fall/t3-t4` first. Before that commit, `scripts/fit_routing_model.py` was rerun, and the committed `results/routing/routing_model.json` comes from that rerun. Its priors and self-transitions in the log match the T3 entry above.
 - Reviewed the code: the metrics definitions, the fit and Viterbi match CLAUDE.md. `results/audit/AUDIT.md` confirms the "Known data facts", so router work continues.
 - pytest after merge: 81 passed.
