@@ -59,7 +59,7 @@ Work in order. Mark each `[x]` when done and its check passes. Log every run and
 
   State which success criteria in CLAUDE.md were met. Real numbers only.
 
-- [ ] **T8 Error analysis.** Using the best config, report routing accuracy by section and by dialogue length bucket (1-5, 6-10, 11-20, 21+ utterances), plus 10 example dialogues where the new router fixed or broke greedy's decision. Save `results/routing/ERRORS.md`.
+- [x] **T8 Error analysis.** Using the best config, report routing accuracy by section and by dialogue length bucket (1-5, 6-10, 11-20, 21+ utterances), plus 10 example dialogues where the new router fixed or broke greedy's decision. Save `results/routing/ERRORS.md`.
 
 ## Only when Zubin says go
 

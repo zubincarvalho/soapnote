@@ -98,3 +98,16 @@ Baseline for the success criteria: tfidf greedy macro F1 0.3698 and S precision 
 - BioBERT results, macro F1: greedy 0.3386, spring beam 0.2983, transitions only 0.2352, + prior correction 0.5122 at α 0.75, full 0.5852 at α 0.75 and μ 2.0, vote 0.5305 at α 0.75.
 - Criteria for the TF-IDF full Viterbi: macro F1 met. O, A and P recall above 0.30 met, at 4/7, 9/20 and 10/17. S precision met, rising from 0.8969 to 0.9686. ROUGE-L pending until T9. The TF-IDF vote meets the same three. With BioBERT, full Viterbi meets all three, and the vote misses O recall at 1/7.
 - The vote wins for TF-IDF. μ 0 does not win: μ 2.0, the top of the grid, is best for both classifiers.
+
+## T8 Error analysis
+
+- Added `scripts/routing_error_analysis.py`. It reuses `probs_tfidf_validation.json` and selects the best Viterbi and best vote from `sweep_tfidf.json`. Ran `--model tfidf` to write `results/routing/ERRORS.md`. The Observations section in that file was written by hand.
+- Main config: Viterbi with α 0.5, μ 2.0 and transitions on. The vote at α 0.5 is shown next to it.
+- By length, entity accuracy for greedy, then Viterbi, then vote:
+  - 1-5: 49/57, 46/57, 45/57
+  - 6-10: 81/102, 95/102, 97/102
+  - 11-20: 147/159, 146/159, 148/159
+  - 21+: 75/75 for all three
+- Viterbi changes the correct-entity count in 14 of 100 dialogues. 7 are fixed: 1 O, 2 A and 4 P. 7 are broken, all S. Two broken S cases are new prescriptions under a MEDICATIONS header. One is a burn exam finding under GENHX, and in dialogue 63 the coverage bonus splits an S dialogue into O then A.
+- Greedy's length-bucket accuracies here differ from the progress report's 0.731 for 6-10 and 0.900 for 11-20. Flagged in ERRORS.md and not resolved.
+- pytest: 90 passed.
