@@ -1,0 +1,660 @@
+{
+  "train": {
+    "examples": 1201,
+    "examples_per_section": {
+      "S": {
+        "count": 1080,
+        "total": 1201,
+        "rate": 0.8992506244796004
+      },
+      "O": {
+        "count": 34,
+        "total": 1201,
+        "rate": 0.028309741881765195
+      },
+      "A": {
+        "count": 53,
+        "total": 1201,
+        "rate": 0.04412989175686927
+      },
+      "P": {
+        "count": 34,
+        "total": 1201,
+        "rate": 0.028309741881765195
+      },
+      "none": {
+        "count": 0,
+        "total": 1201,
+        "rate": 0.0
+      }
+    },
+    "examples_per_header": {
+      "FAM/SOCHX": {
+        "section": "S",
+        "count": 351,
+        "total": 1201,
+        "rate": 0.2922564529558701
+      },
+      "GENHX": {
+        "section": "S",
+        "count": 282,
+        "total": 1201,
+        "rate": 0.23480432972522897
+      },
+      "PASTMEDICALHX": {
+        "section": "S",
+        "count": 118,
+        "total": 1201,
+        "rate": 0.09825145711906745
+      },
+      "CC": {
+        "section": "S",
+        "count": 77,
+        "total": 1201,
+        "rate": 0.06411323896752706
+      },
+      "PASTSURGICAL": {
+        "section": "S",
+        "count": 63,
+        "total": 1201,
+        "rate": 0.05245628642797669
+      },
+      "ALLERGY": {
+        "section": "S",
+        "count": 60,
+        "total": 1201,
+        "rate": 0.04995836802664446
+      },
+      "ROS": {
+        "section": "S",
+        "count": 60,
+        "total": 1201,
+        "rate": 0.04995836802664446
+      },
+      "MEDICATIONS": {
+        "section": "S",
+        "count": 54,
+        "total": 1201,
+        "rate": 0.044962531223980015
+      },
+      "ASSESSMENT": {
+        "section": "A",
+        "count": 34,
+        "total": 1201,
+        "rate": 0.028309741881765195
+      },
+      "EXAM": {
+        "section": "O",
+        "count": 23,
+        "total": 1201,
+        "rate": 0.019150707743547043
+      },
+      "DIAGNOSIS": {
+        "section": "A",
+        "count": 19,
+        "total": 1201,
+        "rate": 0.01582014987510408
+      },
+      "DISPOSITION": {
+        "section": "P",
+        "count": 15,
+        "total": 1201,
+        "rate": 0.012489592006661115
+      },
+      "PLAN": {
+        "section": "P",
+        "count": 11,
+        "total": 1201,
+        "rate": 0.009159034138218152
+      },
+      "EDCOURSE": {
+        "section": "P",
+        "count": 8,
+        "total": 1201,
+        "rate": 0.006661115736885929
+      },
+      "IMMUNIZATIONS": {
+        "section": "S",
+        "count": 8,
+        "total": 1201,
+        "rate": 0.006661115736885929
+      },
+      "IMAGING": {
+        "section": "O",
+        "count": 6,
+        "total": 1201,
+        "rate": 0.004995836802664446
+      },
+      "GYNHX": {
+        "section": "S",
+        "count": 5,
+        "total": 1201,
+        "rate": 0.004163197335553705
+      },
+      "PROCEDURES": {
+        "section": "O",
+        "count": 3,
+        "total": 1201,
+        "rate": 0.002497918401332223
+      },
+      "OTHER_HISTORY": {
+        "section": "S",
+        "count": 2,
+        "total": 1201,
+        "rate": 0.0016652789342214821
+      },
+      "LABS": {
+        "section": "O",
+        "count": 2,
+        "total": 1201,
+        "rate": 0.0016652789342214821
+      }
+    },
+    "distinct_labels_per_dialogue": {
+      "histogram": {
+        "0": {
+          "count": 181,
+          "total": 1201,
+          "rate": 0.15070774354704414
+        },
+        "1": {
+          "count": 1020,
+          "total": 1201,
+          "rate": 0.8492922564529559
+        }
+      },
+      "dialogues_with_more_than_one": {
+        "count": 0,
+        "total": 1201,
+        "rate": 0.0
+      },
+      "dialogues_label_differs_from_gold_section": {
+        "count": 0,
+        "total": 1201,
+        "rate": 0.0
+      },
+      "mismatched_ids": []
+    },
+    "labels": {
+      "none_fraction": {
+        "count": 5308,
+        "total": 10735,
+        "rate": 0.4944573823940382
+      },
+      "non_none_share": {
+        "S": {
+          "count": 5189,
+          "total": 5427,
+          "rate": 0.9561451999262944
+        },
+        "O": {
+          "count": 60,
+          "total": 5427,
+          "rate": 0.01105583195135434
+        },
+        "A": {
+          "count": 112,
+          "total": 5427,
+          "rate": 0.020637552975861433
+        },
+        "P": {
+          "count": 66,
+          "total": 5427,
+          "rate": 0.012161415146489774
+        }
+      }
+    },
+    "utterances_per_dialogue": {
+      "dialogues": 1201,
+      "utterances": 10735,
+      "min": 1,
+      "max": 71,
+      "mean": 8.938384679433804,
+      "median": 6,
+      "zero_utterance_dialogues": 0,
+      "buckets": {
+        "1-5": {
+          "count": 504,
+          "total": 1201,
+          "rate": 0.4196502914238135
+        },
+        "6-10": {
+          "count": 382,
+          "total": 1201,
+          "rate": 0.3180682764363031
+        },
+        "11-20": {
+          "count": 213,
+          "total": 1201,
+          "rate": 0.17735220649458786
+        },
+        "21+": {
+          "count": 102,
+          "total": 1201,
+          "rate": 0.08492922564529559
+        }
+      }
+    },
+    "transitions": {
+      "counts": {
+        "Doctor": {
+          "START": {
+            "S": 566,
+            "O": 29,
+            "A": 41,
+            "P": 24
+          },
+          "S": {
+            "S": 2380,
+            "O": 0,
+            "A": 0,
+            "P": 0
+          },
+          "O": {
+            "S": 0,
+            "O": 28,
+            "A": 0,
+            "P": 0
+          },
+          "A": {
+            "S": 0,
+            "O": 0,
+            "A": 46,
+            "P": 0
+          },
+          "P": {
+            "S": 0,
+            "O": 0,
+            "A": 0,
+            "P": 25
+          }
+        },
+        "Patient": {
+          "START": {
+            "S": 348,
+            "O": 2,
+            "A": 8,
+            "P": 2
+          },
+          "S": {
+            "S": 1895,
+            "O": 0,
+            "A": 0,
+            "P": 0
+          },
+          "O": {
+            "S": 0,
+            "O": 1,
+            "A": 0,
+            "P": 0
+          },
+          "A": {
+            "S": 0,
+            "O": 0,
+            "A": 17,
+            "P": 0
+          },
+          "P": {
+            "S": 0,
+            "O": 0,
+            "A": 0,
+            "P": 15
+          }
+        }
+      },
+      "from_start": 1020,
+      "self_transitions_among_non_start": {
+        "count": 4407,
+        "total": 4407,
+        "rate": 1.0
+      }
+    },
+    "threshold_sensitivity": {
+      "distinct_overlap_values": {
+        "0.0": 5308,
+        "1.0": 5427
+      },
+      "non_none_labels_at_threshold": {
+        "0.01": 5427,
+        "0.25": 5427,
+        "0.5": 5427,
+        "0.75": 5427,
+        "1.0": 5427
+      },
+      "cached_label_mismatches_vs_recomputed_at_0.5": {
+        "count": 0,
+        "total": 10735,
+        "rate": 0.0
+      }
+    }
+  },
+  "validation": {
+    "examples": 100,
+    "examples_per_section": {
+      "S": {
+        "count": 83,
+        "total": 100,
+        "rate": 0.83
+      },
+      "O": {
+        "count": 4,
+        "total": 100,
+        "rate": 0.04
+      },
+      "A": {
+        "count": 5,
+        "total": 100,
+        "rate": 0.05
+      },
+      "P": {
+        "count": 8,
+        "total": 100,
+        "rate": 0.08
+      },
+      "none": {
+        "count": 0,
+        "total": 100,
+        "rate": 0.0
+      }
+    },
+    "examples_per_header": {
+      "FAM/SOCHX": {
+        "section": "S",
+        "count": 22,
+        "total": 100,
+        "rate": 0.22
+      },
+      "GENHX": {
+        "section": "S",
+        "count": 20,
+        "total": 100,
+        "rate": 0.2
+      },
+      "ROS": {
+        "section": "S",
+        "count": 11,
+        "total": 100,
+        "rate": 0.11
+      },
+      "PASTSURGICAL": {
+        "section": "S",
+        "count": 8,
+        "total": 100,
+        "rate": 0.08
+      },
+      "MEDICATIONS": {
+        "section": "S",
+        "count": 7,
+        "total": 100,
+        "rate": 0.07
+      },
+      "PASTMEDICALHX": {
+        "section": "S",
+        "count": 4,
+        "total": 100,
+        "rate": 0.04
+      },
+      "CC": {
+        "section": "S",
+        "count": 4,
+        "total": 100,
+        "rate": 0.04
+      },
+      "ASSESSMENT": {
+        "section": "A",
+        "count": 4,
+        "total": 100,
+        "rate": 0.04
+      },
+      "ALLERGY": {
+        "section": "S",
+        "count": 4,
+        "total": 100,
+        "rate": 0.04
+      },
+      "EDCOURSE": {
+        "section": "P",
+        "count": 3,
+        "total": 100,
+        "rate": 0.03
+      },
+      "PLAN": {
+        "section": "P",
+        "count": 3,
+        "total": 100,
+        "rate": 0.03
+      },
+      "DISPOSITION": {
+        "section": "P",
+        "count": 2,
+        "total": 100,
+        "rate": 0.02
+      },
+      "DIAGNOSIS": {
+        "section": "A",
+        "count": 1,
+        "total": 100,
+        "rate": 0.01
+      },
+      "LABS": {
+        "section": "O",
+        "count": 1,
+        "total": 100,
+        "rate": 0.01
+      },
+      "GYNHX": {
+        "section": "S",
+        "count": 1,
+        "total": 100,
+        "rate": 0.01
+      },
+      "EXAM": {
+        "section": "O",
+        "count": 1,
+        "total": 100,
+        "rate": 0.01
+      },
+      "OTHER_HISTORY": {
+        "section": "S",
+        "count": 1,
+        "total": 100,
+        "rate": 0.01
+      },
+      "PROCEDURES": {
+        "section": "O",
+        "count": 1,
+        "total": 100,
+        "rate": 0.01
+      },
+      "IMAGING": {
+        "section": "O",
+        "count": 1,
+        "total": 100,
+        "rate": 0.01
+      },
+      "IMMUNIZATIONS": {
+        "section": "S",
+        "count": 1,
+        "total": 100,
+        "rate": 0.01
+      }
+    },
+    "distinct_labels_per_dialogue": {
+      "histogram": {
+        "0": {
+          "count": 14,
+          "total": 100,
+          "rate": 0.14
+        },
+        "1": {
+          "count": 86,
+          "total": 100,
+          "rate": 0.86
+        }
+      },
+      "dialogues_with_more_than_one": {
+        "count": 0,
+        "total": 100,
+        "rate": 0.0
+      },
+      "dialogues_label_differs_from_gold_section": {
+        "count": 0,
+        "total": 100,
+        "rate": 0.0
+      },
+      "mismatched_ids": []
+    },
+    "labels": {
+      "none_fraction": {
+        "count": 383,
+        "total": 776,
+        "rate": 0.49355670103092786
+      },
+      "non_none_share": {
+        "S": {
+          "count": 349,
+          "total": 393,
+          "rate": 0.8880407124681934
+        },
+        "O": {
+          "count": 7,
+          "total": 393,
+          "rate": 0.017811704834605598
+        },
+        "A": {
+          "count": 20,
+          "total": 393,
+          "rate": 0.05089058524173028
+        },
+        "P": {
+          "count": 17,
+          "total": 393,
+          "rate": 0.043256997455470736
+        }
+      }
+    },
+    "utterances_per_dialogue": {
+      "dialogues": 100,
+      "utterances": 776,
+      "min": 1,
+      "max": 32,
+      "mean": 7.76,
+      "median": 5.5,
+      "zero_utterance_dialogues": 0,
+      "buckets": {
+        "1-5": {
+          "count": 50,
+          "total": 100,
+          "rate": 0.5
+        },
+        "6-10": {
+          "count": 26,
+          "total": 100,
+          "rate": 0.26
+        },
+        "11-20": {
+          "count": 20,
+          "total": 100,
+          "rate": 0.2
+        },
+        "21+": {
+          "count": 4,
+          "total": 100,
+          "rate": 0.04
+        }
+      }
+    },
+    "transitions": {
+      "counts": {
+        "Doctor": {
+          "START": {
+            "S": 47,
+            "O": 4,
+            "A": 5,
+            "P": 7
+          },
+          "S": {
+            "S": 157,
+            "O": 0,
+            "A": 0,
+            "P": 0
+          },
+          "O": {
+            "S": 0,
+            "O": 2,
+            "A": 0,
+            "P": 0
+          },
+          "A": {
+            "S": 0,
+            "O": 0,
+            "A": 9,
+            "P": 0
+          },
+          "P": {
+            "S": 0,
+            "O": 0,
+            "A": 0,
+            "P": 8
+          }
+        },
+        "Patient": {
+          "START": {
+            "S": 22,
+            "O": 0,
+            "A": 0,
+            "P": 1
+          },
+          "S": {
+            "S": 123,
+            "O": 0,
+            "A": 0,
+            "P": 0
+          },
+          "O": {
+            "S": 0,
+            "O": 1,
+            "A": 0,
+            "P": 0
+          },
+          "A": {
+            "S": 0,
+            "O": 0,
+            "A": 6,
+            "P": 0
+          },
+          "P": {
+            "S": 0,
+            "O": 0,
+            "A": 0,
+            "P": 1
+          }
+        }
+      },
+      "from_start": 86,
+      "self_transitions_among_non_start": {
+        "count": 307,
+        "total": 307,
+        "rate": 1.0
+      }
+    },
+    "threshold_sensitivity": {
+      "distinct_overlap_values": {
+        "0.0": 383,
+        "1.0": 393
+      },
+      "non_none_labels_at_threshold": {
+        "0.01": 393,
+        "0.25": 393,
+        "0.5": 393,
+        "0.75": 393,
+        "1.0": 393
+      },
+      "cached_label_mismatches_vs_recomputed_at_0.5": {
+        "count": 0,
+        "total": 776,
+        "rate": 0.0
+      }
+    }
+  }
+}
