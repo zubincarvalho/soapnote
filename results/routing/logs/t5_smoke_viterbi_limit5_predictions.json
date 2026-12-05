@@ -1,0 +1,108 @@
+{
+  "split": "validation",
+  "method": "tfidf_viterbi",
+  "predictions": [
+    {
+      "id": "0",
+      "sections": {
+        "S": "The patient is a 62-year-old female who has had low back pain for about 8 years. She was referred to PPT for treatment of her low back pain. She was referred to PPT for treatment of her low back pain. She was referred to PPT for treatment of her low back pain. She was referred to PPT for treatment of her low back pain. She was referred to PPT for treatment of her low back pain. She was referred to PPT for treatment of her low back pain. She was referred to PPT for treatment of her low back pain. She was referred to PPT for treatment of her low back pain. She was referred to PPT for treatment of her low back pain. She was referred to PPT for treatment of her low back pain. She was referred to PPT for treatment of her low back pain. She was referred to PPT for treatment of her low back pain. She was referred to PPT for treatment of her low back pain. She was referred to PPT for treatment of her low back pain. She was referred to PPT for treatment of her low back pain. She was referred to PPT",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "1",
+      "sections": {
+        "S": "The patient presents today with a rash on her upper arms and torso. It started a day or two ago. There is no itchiness to the area. There is no episodes of shortness of breath or wheezing. There is no swelling of the lips, tongue, or throat. There is no nausea or headaches. The patient has not applied any medication to the rash.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "2",
+      "sections": {
+        "S": "Unremarkable.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "3",
+      "sections": {
+        "S": "Accutane.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "4",
+      "sections": {
+        "S": "Noncontributory.",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S"
+      ]
+    }
+  ]
+}

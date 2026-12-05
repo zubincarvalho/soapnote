@@ -32,7 +32,7 @@ Work in order. Mark each `[x]` when done and its check passes. Log every run and
   - with α = 0, μ = 0 and uniform transitions, Viterbi equals greedy
   - vote assigns one section to every span
 
-- [ ] **T5 Pipeline wiring.** Add `viterbi` and `vote` to `src/pipeline.py` and `scripts/run_pipeline.py`, and add `ROUTING_ALPHA` and `ROUTING_MU` to `CONFIG`.
+- [x] **T5 Pipeline wiring.** Add `viterbi` and `vote` to `src/pipeline.py` and `scripts/run_pipeline.py`, and add `ROUTING_ALPHA` and `ROUTING_MU` to `CONFIG`.
   Check: `run_pipeline.py --search viterbi --limit 5` runs. If FLAN-T5 weights are missing, add a `--routing-only` flag that skips generation and saves assignments only.
 
 ## Experiments

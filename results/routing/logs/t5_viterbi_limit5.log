@@ -1,0 +1,6 @@
+/Users/zubincarvalho/soapnotegenerator/.venv/lib/python3.11/site-packages/transformers/generation/utils.py:1513: UserWarning: The operator 'aten::isin.Tensor_Tensor_out' is not currently supported on the MPS backend and will fall back to run on the CPU. This may have performance implications. (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/aten/src/ATen/mps/MPSFallback.mm:13.)
+  if eos_token_id is not None and torch.isin(elements=eos_token_id, test_elements=pad_token_id).any():
+Routing: alpha=0.0 mu=0.0 transitions=True
+Wrote 5 predictions to /Users/zubincarvalho/soapnotegenerator/results/pipeline/validation_tfidf_viterbi_predictions.json
+Evaluate with: python scripts/evaluate.py --predictions /Users/zubincarvalho/soapnotegenerator/results/pipeline/validation_tfidf_viterbi_predictions.json --split validation
+.venv/bin/python scripts/run_pipeline.py --search viterbi --model tfidf    5  42.15s user 11.07s system 107% cpu 49.676 total

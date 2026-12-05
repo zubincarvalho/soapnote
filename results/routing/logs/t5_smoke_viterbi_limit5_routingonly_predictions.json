@@ -1,0 +1,108 @@
+{
+  "split": "validation",
+  "method": "tfidf_viterbi_routingonly",
+  "predictions": [
+    {
+      "id": "0",
+      "sections": {
+        "S": "",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "1",
+      "sections": {
+        "S": "",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "2",
+      "sections": {
+        "S": "",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "3",
+      "sections": {
+        "S": "",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    {
+      "id": "4",
+      "sections": {
+        "S": "",
+        "O": "",
+        "A": "",
+        "P": ""
+      },
+      "assignment": [
+        "S",
+        "S",
+        "S"
+      ]
+    }
+  ]
+}

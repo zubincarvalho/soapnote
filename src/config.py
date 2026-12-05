@@ -17,6 +17,7 @@ DATA_DIR: Path = PROJECT_ROOT / "data"
 RAW_DIR: Path = DATA_DIR / "raw"
 PROCESSED_DIR: Path = DATA_DIR / "processed"
 RESULTS_DIR: Path = PROJECT_ROOT / "results"
+ROUTING_MODEL_PATH: Path = RESULTS_DIR / "routing" / "routing_model.json"
 
 # --- Dataset ---------------------------------------------------------------
 # Official MTS-Dialog CSVs (abachaa/MTS-Dialog, Main-Dataset).
@@ -117,6 +118,12 @@ class Config:
     # Beam-search routing
     beam_width: int = 4
     coherence_lambda: float = 0.5
+
+    # Structured routing: prior-correction exponent alpha in [0, 1] and coverage
+    # bonus mu. Tuned on validation macro F1 by scripts/tune_structured_routing.py.
+    routing_alpha: float = 0.0
+    routing_mu: float = 0.0
+    routing_use_transitions: bool = True
 
     # Baseline
     gpt_model: str = "gpt-4o-mini"

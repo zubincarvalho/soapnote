@@ -71,3 +71,12 @@ Baseline for the success criteria: tfidf greedy macro F1 0.3698 and S precision 
 - Merged `fall/t1-t2` and `fall/t3-t4` into `fall-router`. Session B had left T3 and T4 uncommitted, so Session C committed them on `fall/t3-t4` first. Before that commit, `scripts/fit_routing_model.py` was rerun, and the committed `results/routing/routing_model.json` comes from that rerun. Its priors and self-transitions in the log match the T3 entry above.
 - Reviewed the code: the metrics definitions, the fit and Viterbi match CLAUDE.md. `results/audit/AUDIT.md` confirms the "Known data facts", so router work continues.
 - pytest after merge: 81 passed.
+
+## T5 Pipeline wiring
+
+- `src/config.py`: added `routing_alpha`, `routing_mu` and `routing_use_transitions` to `CONFIG`, plus `ROUTING_MODEL_PATH`. The defaults start at alpha 0, mu 0 with transitions on, and T6 sets the tuned values.
+- `src/pipeline.py`: added `SEARCH_MODES`, `route()` to dispatch greedy, beam, viterbi and vote, and `example_probs()`. `run_example` and `run_pipeline` take an optional `routing_model`. With `generator=None`, routing runs and the sections stay empty. Greedy and beam call the same functions as before.
+- `scripts/run_pipeline.py`: `--search` now accepts greedy, beam, viterbi and vote. Added `--routing-only`, which never loads FLAN-T5, rejects `--search beam` and writes `<split>_<model>_<search>_routingonly_predictions.json`.
+- `tests/test_pipeline_routing.py`: covers the dispatch, routing-only output, an alpha=1 case that flips S to O, and the error cases. pytest: 90 passed.
+- Ran `run_pipeline.py --search viterbi --model tfidf --split validation --limit 5` with FLAN-T5: it finished in 49.7 s wall time. Also ran the `--routing-only` variant. Both smoke outputs were moved to `results/routing/logs/` so they are not mistaken for full T9 runs.
+- Regression check: `--search greedy --routing-only` on all 100 validation dialogues gave assignments identical to the spring `validation_tfidf_greedy_predictions.json` in 100 of 100 dialogues. `evaluate.py --no-rouge` on it gives macro F1 0.3698, S precision 0.8969 (348/388), and O, A, P recall 1/7, 2/20, 1/17, matching T2.

@@ -1,8 +1,10 @@
 """Run the full two-stage pipeline on a split and save SOAP predictions.
 
-Usage: python scripts/run_pipeline.py --search {beam,greedy} [--model {tfidf,biobert}]
+Usage: python scripts/run_pipeline.py --search {greedy,beam,viterbi,vote}
+    [--model {tfidf,biobert}] [--routing-only]
 Loads the trained classifier and generator, routes each dialogue, generates
-sections, and writes predictions for scripts/evaluate.py.
+sections, and writes predictions for scripts/evaluate.py. With --routing-only the
+generator is not loaded, sections are left empty and only assignments are saved.
 """
 
 from __future__ import annotations
@@ -15,10 +17,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from src.config import RESULTS_DIR, SOAP_SECTIONS, set_seed
+from src.config import CONFIG, RESULTS_DIR, ROUTING_MODEL_PATH, SOAP_SECTIONS, set_seed
 from src.data.preprocessing import load_cached
-from src.generation.flan_t5 import FlanT5Generator
-from src.pipeline import run_pipeline
+from src.pipeline import SEARCH_MODES, run_pipeline
+from src.search.structured_routing import load_routing_model
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
 
@@ -35,21 +37,41 @@ def load_classifier(model: str):
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--search", choices=["beam", "greedy"], default="beam")
+    parser.add_argument("--search", choices=list(SEARCH_MODES), default="beam")
     parser.add_argument("--model", choices=["tfidf", "biobert"], default="tfidf")
     parser.add_argument("--split", default="validation")
     parser.add_argument("--limit", type=int, default=None)
+    parser.add_argument(
+        "--routing-only",
+        action="store_true",
+        help="skip generation and save assignments only; not valid with --search beam",
+    )
     args = parser.parse_args()
     set_seed()
+    if args.routing_only and args.search == "beam":
+        parser.error("beam search scores with the generator, so it cannot run --routing-only")
 
     classifier = load_classifier(args.model)
-    generator = FlanT5Generator.load(RESULTS_DIR / "generation" / "flan_t5")
+    generator = None
+    if not args.routing_only:
+        from src.generation.flan_t5 import FlanT5Generator
+
+        generator = FlanT5Generator.load(RESULTS_DIR / "generation" / "flan_t5")
+    routing_model = None
+    if args.search in ("viterbi", "vote"):
+        routing_model = load_routing_model(ROUTING_MODEL_PATH)
+        print(
+            f"Routing: alpha={CONFIG.routing_alpha} mu={CONFIG.routing_mu} "
+            f"transitions={CONFIG.routing_use_transitions}"
+        )
 
     examples = load_cached(args.split)
     if args.limit:
         examples = examples[: args.limit]
 
-    outputs = run_pipeline(examples, classifier, generator, search=args.search)
+    outputs = run_pipeline(
+        examples, classifier, generator, search=args.search, routing_model=routing_model
+    )
     predictions = [
         {
             "id": ex.id,
@@ -61,15 +83,17 @@ def main() -> None:
 
     out_dir = RESULTS_DIR / "pipeline"
     out_dir.mkdir(parents=True, exist_ok=True)
-    out_path = out_dir / f"{args.split}_{args.model}_{args.search}_predictions.json"
+    method = f"{args.model}_{args.search}" + ("_routingonly" if args.routing_only else "")
+    out_path = out_dir / f"{args.split}_{method}_predictions.json"
     out_path.write_text(
         json.dumps(
-            {"split": args.split, "method": f"{args.model}_{args.search}", "predictions": predictions},
+            {"split": args.split, "method": method, "predictions": predictions},
             indent=2,
         )
     )
     print(f"Wrote {len(predictions)} predictions to {out_path}")
-    print(f"Evaluate with: python scripts/evaluate.py --predictions {out_path} --split {args.split}")
+    flag = " --no-rouge" if args.routing_only else ""
+    print(f"Evaluate with: python scripts/evaluate.py --predictions {out_path} --split {args.split}{flag}")
 
 
 if __name__ == "__main__":
