@@ -1,6 +1,7 @@
 {
   "split": "validation",
   "method": "tfidf_greedy",
+  "routing": {},
   "predictions": [
     {
       "id": "0",

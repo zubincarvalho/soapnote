@@ -16,9 +16,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src.config import RESULTS_DIR, SOAP_SECTIONS
-from src.baselines.gpt_zeroshot import generate_sections
+from src.baselines.gpt_zeroshot import generate_note, normalize_note
 from src.data.alignment import best_overlap
-from src.data.preprocessing import load_cached
+from src.data.preprocessing import load_cached, split_note_into_sections
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
 logger = logging.getLogger("run_baseline")
@@ -50,10 +50,14 @@ def main() -> None:
     predictions = []
     for i, ex in enumerate(examples):
         dialogue = "\n".join(f"{u.speaker}: {u.text}" for u in ex.utterances)
-        sections = generate_sections(dialogue)
+        raw = generate_note(dialogue)
+        sections = split_note_into_sections(normalize_note(raw))
+        if not any(sections.values()):
+            logger.warning("no S/O/A/P headers parsed for %s", ex.id)
         predictions.append(
             {
                 "id": ex.id,
+                "raw_note": raw,
                 "sections": sections,
                 "assignment": route_by_overlap(ex.utterances, sections),
             }

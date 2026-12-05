@@ -1,8 +1,9 @@
-"""Build results/routing/ABLATION.md from the sweep JSON files and the spring beam run.
+"""Build results/routing/ABLATION.md from the sweep JSON files and the T9 pipeline runs.
 
 Usage: python scripts/build_ablation.py
-Reads results/routing/sweep_<model>.json and the spring beam routing metrics.
-Selects each row's alpha and mu by validation macro F1. Writes markdown only.
+Reads results/routing/sweep_<model>.json and, when present, the generation metrics in results/pipeline/validation_<model>_<search>_metrics.json.
+Selects each row's alpha and mu by validation macro F1. Writes markdown only. A
+hand-written "## Findings" section already in ABLATION.md is kept at the end.
 """
 
 from __future__ import annotations
@@ -18,13 +19,11 @@ from src.config import RESULTS_DIR
 from src.data.preprocessing import load_cached
 
 ROUTING_DIR = RESULTS_DIR / "routing"
-BEAM_METRICS = {
-    "tfidf": RESULTS_DIR / "pipeline" / "validation_tfidf_beam_routing_metrics.json",
-    "biobert": RESULTS_DIR / "pipeline" / "validation_biobert_beam_routing_metrics.json",
-}
 CLASSIFIER_NAMES = {"tfidf": "TF-IDF + LR", "biobert": "BioBERT"}
 RECALL_TARGET = 0.30
 S_PRECISION_DROP = 0.05
+ROUGE_TARGET = 0.278
+FINDINGS_HEADER = "## Findings"
 
 
 def best(results: list[dict], **fixed) -> dict:
@@ -89,7 +88,6 @@ def table(model: str) -> tuple[list[str], dict[str, dict]]:
     """Ablation table lines for one classifier, plus the selected rows by key."""
     sweep = json.loads((ROUTING_DIR / f"sweep_{model}.json").read_text())
     res = sweep["results"]
-    beam = json.loads(BEAM_METRICS[model].read_text())["routing"]
     picks = {
         "greedy": next(r for r in res if r["config"]["search"] == "greedy"),
         "trans_only": best(res, search="viterbi", alpha=0.0, mu=0.0, use_transitions=True),
@@ -105,7 +103,6 @@ def table(model: str) -> tuple[list[str], dict[str, dict]]:
         "| Routing | Setting | O rec | A rec | P rec | S prec | S rec | Macro F1 |",
         "|---|---|---|---|---|---|---|---|",
         row("Greedy", "n/a", picks["greedy"]["metrics"]),
-        row("Beam K=4, spring", "λ=0.5", beam),
         row("Viterbi, transitions only", setting(picks["trans_only"]["config"]), picks["trans_only"]["metrics"]),
         row("+ prior correction", setting(picks["prior"]["config"]), picks["prior"]["metrics"]),
         row("+ coverage, full", setting(picks["full"]["config"]), picks["full"]["metrics"]),
@@ -131,7 +128,7 @@ def criteria_lines(model: str, picks: dict[str, dict]) -> list[str]:
         lines.append("")
         for name, met, detail in criteria(picks[key]["metrics"], greedy):
             lines.append(f"- {name}: **{'met' if met else 'not met'}**. {detail}.")
-        lines.append("- Overall ROUGE-L at or above 0.278: **pending**, needs T9.")
+        lines.append(rouge_criterion_line(model, key, picks[key]["config"]))
         lines.append("")
     return lines
 
@@ -146,6 +143,77 @@ def support_line() -> str:
     return ", ".join(f"{s} {utts[s]} utterances in {dialogues[s]} dialogues" for s in "SOAP")
 
 
+def pipeline_run(model: str, search: str) -> tuple[dict, dict] | None:
+    """Return (routing settings, generation metrics) of a full validation run, if any."""
+    pred = RESULTS_DIR / "pipeline" / f"validation_{model}_{search}_predictions.json"
+    metrics = RESULTS_DIR / "pipeline" / f"validation_{model}_{search}_metrics.json"
+    if not pred.exists() or not metrics.exists():
+        return None
+    settings = json.loads(pred.read_text()).get("routing", {})
+    return settings, json.loads(metrics.read_text())
+
+
+def matches(settings: dict, cfg: dict) -> bool:
+    """True when a pipeline run used the same alpha, mu and transitions as a sweep row."""
+    keys = [k for k in ("alpha", "mu", "use_transitions") if k in cfg]
+    return all(settings.get(k) == cfg[k] for k in keys)
+
+
+def run_for_pick(model: str, key: str, cfg: dict) -> dict | None:
+    """Generation metrics for a selected row, only if the run used the row's settings."""
+    search = {"greedy": "greedy", "full": "viterbi", "vote": "vote"}[key]
+    run = pipeline_run(model, search)
+    if run is None or not matches(run[0], cfg):
+        return None
+    return run[1]
+
+
+def rouge_criterion_line(model: str, key: str, cfg: dict) -> str:
+    """Verdict line for the overall ROUGE-L criterion."""
+    m = run_for_pick(model, key, cfg)
+    if m is None:
+        return f"- Overall ROUGE-L at or above {ROUGE_TARGET}: **pending**, needs the T9 run."
+    value = m["rougeL"]["overall"]
+    verdict = "met" if value >= ROUGE_TARGET else "not met"
+    return f"- Overall ROUGE-L at or above {ROUGE_TARGET}: **{verdict}**. {value:.4f}."
+
+
+def generation_lines(model: str, picks: dict[str, dict]) -> list[str]:
+    """ROUGE-L per section and BERTScore for each router with a full validation run."""
+    rows = [
+        ("Greedy", "greedy", {}),
+        ("Viterbi, full", "full", picks["full"]["config"]),
+        ("Dialogue vote + prior correction", "vote", picks["vote"]["config"]),
+    ]
+    lines = [
+        f"### Generation, {CLASSIFIER_NAMES[model]}",
+        "",
+        "| Routing | ROUGE-L | S | O | A | P | BERTScore F1 |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    for label, key, cfg in rows:
+        m = run_for_pick(model, key, cfg)
+        if m is None:
+            lines.append(f"| {label} | pending | pending | pending | pending | pending | pending |")
+            continue
+        r = m["rougeL"]
+        lines.append(
+            f"| {label} | {r['overall']:.4f} | {r['S']:.4f} | {r['O']:.4f} | {r['A']:.4f} | "
+            f"{r['P']:.4f} | {m['bertscore_f1']:.4f} |"
+        )
+    lines.append("")
+    return lines
+
+
+def existing_findings(path: Path) -> str:
+    """The hand-written Findings section of an earlier ABLATION.md, or ''."""
+    if not path.exists():
+        return ""
+    text = path.read_text()
+    i = text.find(FINDINGS_HEADER)
+    return text[i:].rstrip() + "\n" if i >= 0 else ""
+
+
 def main() -> None:
     tfidf_lines, tfidf_picks = table("tfidf")
     biobert_lines, biobert_picks = table("biobert")
@@ -153,14 +221,16 @@ def main() -> None:
         "# Routing ablation",
         "",
         "Validation split only, 100 dialogues, 393 entity utterances. Generated by `scripts/build_ablation.py` from "
-        "`results/routing/sweep_{tfidf,biobert}.json` and the spring beam predictions, scored by "
-        "`scripts/evaluate.py --no-rouge`. Each row's α and μ are chosen by validation macro F1 within that row's "
+        "`results/routing/sweep_{tfidf,biobert}.json` and the T9 pipeline runs, scored by "
+        "`scripts/evaluate.py`. Beam search was not rerun this quarter and is left out. Each row's α and μ are chosen by validation macro F1 within that row's "
         "family. Rates are shown with raw counts. Recall counts are correct/gold, precision counts are correct/predicted.",
         "",
         "## Tables",
         "",
         *tfidf_lines,
         *biobert_lines,
+        *generation_lines("tfidf", tfidf_picks),
+        *generation_lines("biobert", biobert_picks),
         "## Success criteria, against greedy with the same classifier",
         "",
         *criteria_lines("tfidf", tfidf_picks),
@@ -174,6 +244,9 @@ def main() -> None:
         "",
     ]
     out = ROUTING_DIR / "ABLATION.md"
+    findings = existing_findings(out)
+    if findings:
+        doc.append(findings)
     out.write_text("\n".join(doc))
     print(f"Wrote {out}")
 

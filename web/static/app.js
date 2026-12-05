@@ -63,6 +63,10 @@ async function detectMode() {
     if (res.ok) {
       const data = await res.json();
       mode = "backend";
+      if (data.default_router) {
+        const radio = form.querySelector(`input[name="router"][value="${data.default_router}"]`);
+        if (radio) radio.checked = true;
+      }
       setStatus(data.state, data.detail);
       if (data.state === "loading") setTimeout(pollStatus, 1500);
       return;
@@ -99,6 +103,32 @@ function timestamp() {
   const d = new Date();
   return d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) +
     "  " + d.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
+}
+
+// Per-utterance routing from the backend: [{speaker, text, section}].
+function renderRouting(router, routed) {
+  const box = el("routing");
+  const list = el("routing-list");
+  list.textContent = "";
+  if (!routed || !routed.length) {
+    box.hidden = true;
+    return;
+  }
+  el("routing-router").textContent = router ? "· " + router : "";
+  for (const item of routed) {
+    const li = document.createElement("li");
+    li.className = "routing__item";
+    const tag = document.createElement("span");
+    tag.className = "routing__tag routing__tag--" + item.section;
+    tag.textContent = item.section;
+    tag.title = SECTION_NAMES[item.section] || item.section;
+    const text = document.createElement("span");
+    text.className = "routing__text";
+    text.textContent = item.speaker + ": " + item.text;
+    li.append(tag, text);
+    list.appendChild(li);
+  }
+  box.hidden = false;
 }
 
 function renderChart(meta, sections) {
@@ -162,6 +192,7 @@ async function handleSubmit(event) {
   show("loading");
   try {
     let sections;
+    let routing = null;
     if (mode === "backend") {
       const res = await fetch(API_BASE + "/api/generate", {
         method: "POST",
@@ -173,6 +204,7 @@ async function handleSubmit(event) {
         throw new Error(payload.error || "The note could not be generated.");
       }
       sections = payload.sections;
+      routing = { router: payload.router, routed: payload.routed };
     } else {
       // Sample mode: no model. Brief pause so the loading state is visible.
       await new Promise((r) => setTimeout(r, 650));
@@ -181,6 +213,7 @@ async function handleSubmit(event) {
     const meta = { patient: patientLine(values), stamp: timestamp() };
     lastNote = { meta, sections };
     renderChart(meta, sections);
+    renderRouting(routing && routing.router, routing && routing.routed);
   } catch (err) {
     show("error");
     el("error-msg").textContent =

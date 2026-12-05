@@ -48,3 +48,21 @@ def test_section_accuracy_by_section():
     assert acc["A"] == 0.0
     assert acc["P"] == 1.0
     assert "overall" in acc
+
+
+def test_normalize_gpt_markdown_note():
+    from src.baselines.gpt_zeroshot import normalize_note
+    from src.data.preprocessing import split_note_into_sections
+
+    note = (
+        "**SOAP Note**\n\n**S: Subjective**  \n- Back pain for 8 years.\n"
+        "### Objective\n- BP 120/80.\n**A (Assessment):**\nLow back strain.\n"
+        "P:\n- Physical therapy."
+    )
+    sections = split_note_into_sections(normalize_note(note))
+    assert sections == {
+        "S": "- Back pain for 8 years.",
+        "O": "- BP 120/80.",
+        "A": "Low back strain.",
+        "P": "- Physical therapy.",
+    }

@@ -111,3 +111,31 @@ Baseline for the success criteria: tfidf greedy macro F1 0.3698 and S precision 
 - Viterbi changes the correct-entity count in 14 of 100 dialogues. 7 are fixed: 1 O, 2 A and 4 P. 7 are broken, all S. Two broken S cases are new prescriptions under a MEDICATIONS header. One is a burn exam finding under GENHX, and in dialogue 63 the coverage bonus splits an S dialogue into O then A.
 - Greedy's length-bucket accuracies here differ from the progress report's 0.731 for 6-10 and 0.900 for 11-20. Flagged in ERRORS.md and not resolved.
 - pytest: 90 passed.
+
+## Session D, 2026-12-04
+
+- Zubin asked to drop the spring labels from experiments and report everything as current, to run T9 to T12, and to launch the demo. Zubin approved T11 in chat on 2026-12-04.
+- So no table carries an old number under a current label, greedy was rerun for both classifiers. The TF-IDF greedy rerun reproduces the committed predictions and generation metrics exactly: ROUGE-L 0.2784, BERTScore 0.8831. Beam search was not rerun because of the deadline, so it is left out of `ABLATION.md` and `RESULTS.md`. Its code is kept as a baseline.
+
+## T9 Generation
+
+- `scripts/run_pipeline.py`: added `--alpha`, `--mu` and `--no-transitions`, passed through `run_pipeline` as `routing_overrides`, since `CONFIG` is frozen. The settings used are saved under `routing` in the predictions JSON. A BioBERT Viterbi routing-only check at α 0.75, μ 2.0 gave macro F1 0.5852, matching the sweep.
+- Ran `results/routing/logs/t9_run.sh` on `validation` with FLAN-T5, with each classifier's best settings from T6. Each run took about 5 minutes. Log: `results/routing/logs/t9_run.log`.
+- Overall ROUGE-L and BERTScore F1:
+  - TF-IDF greedy 0.2784, 0.8831. Viterbi α 0.5, μ 2.0: 0.2754, 0.8824. Vote α 0.5: 0.2842, 0.8833.
+  - BioBERT greedy 0.2783, 0.8831. Viterbi α 0.75, μ 2.0: 0.2833, 0.8838. Vote α 0.75: 0.2846, 0.8839.
+- The ROUGE-L criterion, 0.278 or more, is met by TF-IDF vote, BioBERT Viterbi and BioBERT vote, and missed by TF-IDF Viterbi.
+- Per-section ROUGE-L for TF-IDF vote: S 0.2481, O 0.0544, A 0.2650, P 0.1435. For TF-IDF greedy: S 0.2805, O 0.0081, A 0.0372, P 0.0045.
+- `scripts/build_ablation.py` now adds generation tables and fills the ROUGE-L criterion from the T9 metrics, but only when a run's saved settings match the selected sweep row. It keeps the hand-written Findings section.
+
+## T10 Zero-shot baseline
+
+- `httpx` 0.28 breaks `openai` 1.37.1 with an unexpected `proxies` argument. Pinned `httpx==0.27.2` in `requirements.txt`.
+- The first run parsed every note as empty and scored 0, because GPT writes markdown headers like `**S: Subjective**`. Added `normalize_note` in `src/baselines/gpt_zeroshot.py`, used before `split_note_into_sections`, with a test. The shared parser that also reads gold notes is unchanged. `run_baseline.py` now saves the raw note as `raw_note`.
+- Rerun on all 100 validation dialogues, every note with all four sections parsed: ROUGE-L overall 0.1334, per section S 0.2291, O 0.4503, A 0.1684, P 0.1903. BERTScore F1 0.8580. Macro F1 0.2960 under overlap routing. Overall ROUGE-L is lower than every section because GPT writes four sections and each gold note has one.
+
+## Demo
+
+- `web/app.py` routes with the structured router, Viterbi by default, and Greedy or Vote from a new Router control. `--router` sets the default. The response has `routed`, one entry per utterance with speaker, text and section, shown in a Routing panel under the note. Section text is still grounded in the form fields as before.
+- Added `tests/test_web_demo.py` with stub models. Checked against the real models on port 8000: all three routers return 200 and an unknown router returns 422.
+- pytest: 97 passed.

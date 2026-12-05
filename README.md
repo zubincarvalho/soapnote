@@ -104,6 +104,13 @@ front-end is in `web/static/` (`index.html`, `styles.css`, `app.js`). Each SOAP
 section is grounded in the relevant intake fields: Subjective from the encounter
 notes, Objective from the vitals field, Assessment and Plan from the full encounter.
 
+The Router control picks how each utterance is assigned a section: Greedy, Viterbi
+or Vote. Viterbi is the default and uses `routing_alpha`, `routing_mu` and
+`routing_use_transitions` from `CONFIG` and the model in
+`results/routing/routing_model.json`. The Routing panel under the note lists every
+utterance with its section. Start with a different default router with
+`python web/app.py --router vote`.
+
 ### Static deploy (Vercel)
 
 The front-end deploys as a static site with no backend. When no inference server is

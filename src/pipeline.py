@@ -97,17 +97,21 @@ def run_example(
     search: str = "beam",
     window: int | None = None,
     routing_model: RoutingModel | None = None,
+    routing_overrides: dict | None = None,
 ) -> PipelineOutput:
     """Run the full pipeline on one dialogue and return its SOAP sections.
 
     With generator=None, routing still runs and every section is left empty.
+    routing_overrides may set alpha, mu and use_transitions for viterbi and vote.
     """
     utterance_texts = [u.text for u in example.utterances]
     if not utterance_texts:
         return PipelineOutput(sections={s: "" for s in SOAP_SECTIONS}, assignment=[])
 
     probs = example_probs(example, classifier, window)
-    assignment = route(example, probs, search, generator, routing_model)
+    assignment = route(
+        example, probs, search, generator, routing_model, **(routing_overrides or {})
+    )
     if generator is None:
         return PipelineOutput(sections={s: "" for s in SOAP_SECTIONS}, assignment=assignment)
 
@@ -125,12 +129,20 @@ def run_pipeline(
     generator,
     search: str = "beam",
     routing_model: RoutingModel | None = None,
+    routing_overrides: dict | None = None,
 ) -> list[PipelineOutput]:
     """Run the pipeline over many dialogues. Returns a PipelineOutput per example."""
     outputs: list[PipelineOutput] = []
     for i, example in enumerate(examples):
         outputs.append(
-            run_example(example, classifier, generator, search, routing_model=routing_model)
+            run_example(
+                example,
+                classifier,
+                generator,
+                search,
+                routing_model=routing_model,
+                routing_overrides=routing_overrides,
+            )
         )
         if (i + 1) % 25 == 0:
             logger.info("pipeline processed %d/%d", i + 1, len(examples))

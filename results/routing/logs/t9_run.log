@@ -1,0 +1,204 @@
+=== tfidf viterbi start Fri Dec  4 22:34:39 PST 2026
+  if eos_token_id is not None and torch.isin(elements=eos_token_id, test_elements=pad_token_id).any():
+INFO pipeline processed 25/100
+INFO pipeline processed 50/100
+INFO pipeline processed 75/100
+INFO pipeline processed 100/100
+Routing: {'alpha': 0.5, 'mu': 2.0, 'use_transitions': True}
+Wrote 100 predictions to /Users/zubincarvalho/soapnotegenerator/results/pipeline/validation_tfidf_viterbi_predictions.json
+Evaluate with: python scripts/evaluate.py --predictions /Users/zubincarvalho/soapnotegenerator/results/pipeline/validation_tfidf_viterbi_predictions.json --split validation
+INFO Using default tokenizer.
+Some weights of RobertaModel were not initialized from the model checkpoint at roberta-large and are newly initialized: ['roberta.pooler.dense.bias', 'roberta.pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+
+=== Metrics for results/pipeline/validation_tfidf_viterbi_predictions.json (validation) ===
+ROUGE-L overall: 0.2754
+  ROUGE-L S: 0.2478
+  ROUGE-L O: 0.0544
+  ROUGE-L A: 0.1650
+  ROUGE-L P: 0.1367
+BERTScore F1: 0.8824
+Section accuracy overall: 0.9211
+  Section acc S: 0.9713
+  Section acc O: 0.5714
+  Section acc A: 0.4500
+  Section acc P: 0.5882
+Routing over 393 entity utterances:
+  S: recall 0.9713 (339/349)  precision 0.9686 (339/350)  F1 0.9700
+  O: recall 0.5714 (4/7)  precision 0.5000 (4/8)  F1 0.5333
+  A: recall 0.4500 (9/20)  precision 0.3750 (9/24)  F1 0.4091
+  P: recall 0.5882 (10/17)  precision 0.9091 (10/11)  F1 0.7143
+Macro F1: 0.6567
+
+Wrote metrics to results/pipeline/validation_tfidf_viterbi_metrics.json
+=== tfidf viterbi done Fri Dec  4 22:39:17 PST 2026
+=== tfidf vote start Fri Dec  4 22:39:17 PST 2026
+  if eos_token_id is not None and torch.isin(elements=eos_token_id, test_elements=pad_token_id).any():
+INFO pipeline processed 25/100
+INFO pipeline processed 50/100
+INFO pipeline processed 75/100
+INFO pipeline processed 100/100
+Routing: {'alpha': 0.5}
+Wrote 100 predictions to /Users/zubincarvalho/soapnotegenerator/results/pipeline/validation_tfidf_vote_predictions.json
+Evaluate with: python scripts/evaluate.py --predictions /Users/zubincarvalho/soapnotegenerator/results/pipeline/validation_tfidf_vote_predictions.json --split validation
+INFO Using default tokenizer.
+Some weights of RobertaModel were not initialized from the model checkpoint at roberta-large and are newly initialized: ['roberta.pooler.dense.bias', 'roberta.pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+
+=== Metrics for results/pipeline/validation_tfidf_vote_predictions.json (validation) ===
+ROUGE-L overall: 0.2842
+  ROUGE-L S: 0.2481
+  ROUGE-L O: 0.0544
+  ROUGE-L A: 0.2650
+  ROUGE-L P: 0.1435
+BERTScore F1: 0.8833
+Section accuracy overall: 0.9288
+  Section acc S: 0.9742
+  Section acc O: 0.5714
+  Section acc A: 0.4500
+  Section acc P: 0.7059
+Routing over 393 entity utterances:
+  S: recall 0.9742 (340/349)  precision 0.9687 (340/351)  F1 0.9714
+  O: recall 0.5714 (4/7)  precision 0.4444 (4/9)  F1 0.5000
+  A: recall 0.4500 (9/20)  precision 0.4500 (9/20)  F1 0.4500
+  P: recall 0.7059 (12/17)  precision 0.9231 (12/13)  F1 0.8000
+Macro F1: 0.6804
+
+Wrote metrics to results/pipeline/validation_tfidf_vote_metrics.json
+=== tfidf vote done Fri Dec  4 22:43:36 PST 2026
+=== tfidf greedy start Fri Dec  4 22:43:36 PST 2026
+  if eos_token_id is not None and torch.isin(elements=eos_token_id, test_elements=pad_token_id).any():
+INFO pipeline processed 25/100
+INFO pipeline processed 50/100
+INFO pipeline processed 75/100
+INFO pipeline processed 100/100
+Wrote 100 predictions to /Users/zubincarvalho/soapnotegenerator/results/pipeline/validation_tfidf_greedy_predictions.json
+Evaluate with: python scripts/evaluate.py --predictions /Users/zubincarvalho/soapnotegenerator/results/pipeline/validation_tfidf_greedy_predictions.json --split validation
+INFO Using default tokenizer.
+Some weights of RobertaModel were not initialized from the model checkpoint at roberta-large and are newly initialized: ['roberta.pooler.dense.bias', 'roberta.pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+
+=== Metrics for results/pipeline/validation_tfidf_greedy_predictions.json (validation) ===
+ROUGE-L overall: 0.2784
+  ROUGE-L S: 0.2805
+  ROUGE-L O: 0.0081
+  ROUGE-L A: 0.0372
+  ROUGE-L P: 0.0045
+BERTScore F1: 0.8831
+Section accuracy overall: 0.8957
+  Section acc S: 0.9971
+  Section acc O: 0.1429
+  Section acc A: 0.1000
+  Section acc P: 0.0588
+Routing over 393 entity utterances:
+  S: recall 0.9971 (348/349)  precision 0.8969 (348/388)  F1 0.9444
+  O: recall 0.1429 (1/7)  precision 1.0000 (1/1)  F1 0.2500
+  A: recall 0.1000 (2/20)  precision 0.6667 (2/3)  F1 0.1739
+  P: recall 0.0588 (1/17)  precision 1.0000 (1/1)  F1 0.1111
+Macro F1: 0.3698
+
+Wrote metrics to results/pipeline/validation_tfidf_greedy_metrics.json
+=== tfidf greedy done Fri Dec  4 22:48:09 PST 2026
+=== biobert viterbi start Fri Dec  4 22:48:09 PST 2026
+  if eos_token_id is not None and torch.isin(elements=eos_token_id, test_elements=pad_token_id).any():
+INFO pipeline processed 25/100
+INFO pipeline processed 50/100
+INFO pipeline processed 75/100
+INFO pipeline processed 100/100
+Routing: {'alpha': 0.75, 'mu': 2.0, 'use_transitions': True}
+Wrote 100 predictions to /Users/zubincarvalho/soapnotegenerator/results/pipeline/validation_biobert_viterbi_predictions.json
+Evaluate with: python scripts/evaluate.py --predictions /Users/zubincarvalho/soapnotegenerator/results/pipeline/validation_biobert_viterbi_predictions.json --split validation
+INFO Using default tokenizer.
+Some weights of RobertaModel were not initialized from the model checkpoint at roberta-large and are newly initialized: ['roberta.pooler.dense.bias', 'roberta.pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+
+=== Metrics for results/pipeline/validation_biobert_viterbi_predictions.json (validation) ===
+ROUGE-L overall: 0.2833
+  ROUGE-L S: 0.2402
+  ROUGE-L O: 0.1047
+  ROUGE-L A: 0.0650
+  ROUGE-L P: 0.2078
+BERTScore F1: 0.8838
+Section accuracy overall: 0.9109
+  Section acc S: 0.9713
+  Section acc O: 0.4286
+  Section acc A: 0.3500
+  Section acc P: 0.5294
+Routing over 393 entity utterances:
+  S: recall 0.9713 (339/349)  precision 0.9686 (339/350)  F1 0.9700
+  O: recall 0.4286 (3/7)  precision 0.6000 (3/5)  F1 0.5000
+  A: recall 0.3500 (7/20)  precision 0.3333 (7/21)  F1 0.3415
+  P: recall 0.5294 (9/17)  precision 0.5294 (9/17)  F1 0.5294
+Macro F1: 0.5852
+
+Wrote metrics to results/pipeline/validation_biobert_viterbi_metrics.json
+=== biobert viterbi done Fri Dec  4 22:53:23 PST 2026
+=== biobert vote start Fri Dec  4 22:53:23 PST 2026
+  if eos_token_id is not None and torch.isin(elements=eos_token_id, test_elements=pad_token_id).any():
+INFO pipeline processed 25/100
+INFO pipeline processed 50/100
+INFO pipeline processed 75/100
+INFO pipeline processed 100/100
+Routing: {'alpha': 0.75}
+Wrote 100 predictions to /Users/zubincarvalho/soapnotegenerator/results/pipeline/validation_biobert_vote_predictions.json
+Evaluate with: python scripts/evaluate.py --predictions /Users/zubincarvalho/soapnotegenerator/results/pipeline/validation_biobert_vote_predictions.json --split validation
+INFO Using default tokenizer.
+Some weights of RobertaModel were not initialized from the model checkpoint at roberta-large and are newly initialized: ['roberta.pooler.dense.bias', 'roberta.pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+
+=== Metrics for results/pipeline/validation_biobert_vote_predictions.json (validation) ===
+ROUGE-L overall: 0.2846
+  ROUGE-L S: 0.2328
+  ROUGE-L O: 0.0081
+  ROUGE-L A: 0.0650
+  ROUGE-L P: 0.2397
+BERTScore F1: 0.8839
+Section accuracy overall: 0.9109
+  Section acc S: 0.9713
+  Section acc O: 0.1429
+  Section acc A: 0.3500
+  Section acc P: 0.6471
+Routing over 393 entity utterances:
+  S: recall 0.9713 (339/349)  precision 0.9686 (339/350)  F1 0.9700
+  O: recall 0.1429 (1/7)  precision 1.0000 (1/1)  F1 0.2500
+  A: recall 0.3500 (7/20)  precision 0.4118 (7/17)  F1 0.3784
+  P: recall 0.6471 (11/17)  precision 0.4400 (11/25)  F1 0.5238
+Macro F1: 0.5305
+
+Wrote metrics to results/pipeline/validation_biobert_vote_metrics.json
+=== biobert vote done Fri Dec  4 22:58:12 PST 2026
+=== biobert greedy start Fri Dec  4 22:58:12 PST 2026
+  if eos_token_id is not None and torch.isin(elements=eos_token_id, test_elements=pad_token_id).any():
+INFO pipeline processed 25/100
+INFO pipeline processed 50/100
+INFO pipeline processed 75/100
+INFO pipeline processed 100/100
+Wrote 100 predictions to /Users/zubincarvalho/soapnotegenerator/results/pipeline/validation_biobert_greedy_predictions.json
+Evaluate with: python scripts/evaluate.py --predictions /Users/zubincarvalho/soapnotegenerator/results/pipeline/validation_biobert_greedy_predictions.json --split validation
+INFO Using default tokenizer.
+Some weights of RobertaModel were not initialized from the model checkpoint at roberta-large and are newly initialized: ['roberta.pooler.dense.bias', 'roberta.pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+
+=== Metrics for results/pipeline/validation_biobert_greedy_predictions.json (validation) ===
+ROUGE-L overall: 0.2783
+  ROUGE-L S: 0.2768
+  ROUGE-L O: 0.0081
+  ROUGE-L A: 0.0058
+  ROUGE-L P: 0.0000
+BERTScore F1: 0.8831
+Section accuracy overall: 0.8906
+  Section acc S: 0.9943
+  Section acc O: 0.1429
+  Section acc A: 0.1000
+  Section acc P: 0.0000
+Routing over 393 entity utterances:
+  S: recall 0.9943 (347/349)  precision 0.8990 (347/386)  F1 0.9442
+  O: recall 0.1429 (1/7)  precision 1.0000 (1/1)  F1 0.2500
+  A: recall 0.1000 (2/20)  precision 0.4000 (2/5)  F1 0.1600
+  P: recall 0.0000 (0/17)  precision 0.0000 (0/1)  F1 0.0000
+Macro F1: 0.3386
+
+Wrote metrics to results/pipeline/validation_biobert_greedy_metrics.json
+=== biobert greedy done Fri Dec  4 23:03:13 PST 2026
+=== tfidf beam start Fri Dec  4 23:03:13 PST 2026
+=== stopped before beam Fri Dec  4 23:03:17 PST 2026: beam not rerun, deadline

@@ -1,6 +1,7 @@
 {
   "split": "validation",
   "method": "biobert_greedy",
+  "routing": {},
   "predictions": [
     {
       "id": "0",

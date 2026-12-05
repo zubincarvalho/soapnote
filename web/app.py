@@ -1,14 +1,14 @@
 """Local demo server for the SOAP note generator.
 
 Serves the static frontend in web/static and exposes a small JSON API that runs the
-real two-stage pipeline (TF-IDF classifier, greedy routing, fine-tuned FLAN-T5).
-Stdlib only, no extra dependencies. Run: python web/app.py [--port 8000].
+real two-stage pipeline (TF-IDF classifier, structured router, fine-tuned FLAN-T5).
+Stdlib only, no extra dependencies. Run: python web/app.py [--port 8000] [--router viterbi].
 
 Endpoints:
   GET  /                 -> index.html
   GET  /static/<file>    -> static asset
   GET  /api/status       -> {"state": "loading|ready|error", "device": "...", ...}
-  POST /api/generate     -> {"sections": {"S": ..., "O": ..., "A": ..., "P": ...}, ...}
+  POST /api/generate     -> {"sections": {...}, "routed": [{"speaker", "text", "section"}], "router": ...}
 """
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from src.config import CONFIG, RESULTS_DIR, SOAP_SECTIONS, device, set_seed
+from src.config import CONFIG, RESULTS_DIR, ROUTING_MODEL_PATH, SOAP_SECTIONS, device, set_seed
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
 logger = logging.getLogger("web")
@@ -33,9 +33,19 @@ STATIC_DIR = Path(__file__).resolve().parent / "static"
 # Tone selector maps to generation target length.
 TONE_MAX_LENGTH: dict[str, int] = {"concise": 96, "standard": 160, "detailed": 256}
 
+# Routers the UI can pick. viterbi and vote use the CONFIG alpha and mu.
+ROUTERS: tuple[str, ...] = ("greedy", "viterbi", "vote")
+DEFAULT_ROUTER = "viterbi"
+
 # Lazy-loaded pipeline state, guarded for the threading server.
 _LOCK = threading.Lock()
-_STATE = {"state": "loading", "device": device(), "detail": ""}
+_STATE = {
+    "state": "loading",
+    "device": device(),
+    "detail": "",
+    "routers": list(ROUTERS),
+    "default_router": DEFAULT_ROUTER,
+}
 _MODELS: dict[str, object] = {}
 
 
@@ -45,6 +55,7 @@ def _load_models() -> None:
         set_seed()
         from src.classifiers.tfidf_lr import TfidfLRClassifier
         from src.generation.flan_t5 import FlanT5Generator
+        from src.search.structured_routing import load_routing_model
 
         clf_path = RESULTS_DIR / "classifiers" / "tfidf_lr.pkl"
         gen_path = RESULTS_DIR / "generation" / "flan_t5"
@@ -55,6 +66,7 @@ def _load_models() -> None:
         logger.info("loading classifier and generator (device=%s)", _STATE["device"])
         _MODELS["classifier"] = TfidfLRClassifier.load(clf_path)
         _MODELS["generator"] = FlanT5Generator.load(gen_path)
+        _MODELS["routing_model"] = load_routing_model(ROUTING_MODEL_PATH)
         _STATE["state"] = "ready"
         logger.info("models ready")
     except Exception as exc:  # noqa: BLE001 - surface any load failure to the UI
@@ -117,16 +129,39 @@ def _section_inputs(payload: dict, utterances) -> dict[str, str]:
     }
 
 
+def _route(router: str, utterances, probs: list[dict[str, float]]) -> list[str]:
+    """Assign each utterance a SOAP section with the chosen router."""
+    from src.search.beam_routing import greedy_route
+    from src.search.structured_routing import viterbi_route, vote_route
+
+    if router == "greedy":
+        return greedy_route([u.text for u in utterances], probs)
+    model = _MODELS["routing_model"]
+    if router == "vote":
+        return vote_route(probs, model, alpha=CONFIG.routing_alpha)
+    return viterbi_route(
+        probs,
+        [u.speaker for u in utterances],
+        model,
+        alpha=CONFIG.routing_alpha,
+        mu=CONFIG.routing_mu,
+        use_transitions=CONFIG.routing_use_transitions,
+    )
+
+
 def _generate(payload: dict) -> dict:
     """Run the pipeline on the intake form and return the four SOAP sections.
 
-    Stage 1 (classifier) and the greedy router run for transparency and are returned
-    as 'routed'. Section text comes from the fine-tuned FLAN-T5 generator, grounded
-    per section in the relevant intake fields.
+    Stage 1 (classifier) and the chosen router run for transparency and are returned
+    as 'routed', one entry per utterance. Section text comes from the fine-tuned
+    FLAN-T5 generator, grounded per section in the relevant intake fields.
     """
     from src.data.preprocessing import context_text
-    from src.search.beam_routing import greedy_route, soap_probs
+    from src.search.beam_routing import soap_probs
 
+    router = str(payload.get("router") or _STATE["default_router"]).lower()
+    if router not in ROUTERS:
+        raise ValueError(f"unknown router '{router}'; choices: {', '.join(ROUTERS)}")
     utterances = _build_utterances(payload)
     if not utterances:
         raise ValueError("no encounter content provided")
@@ -143,9 +178,7 @@ def _generate(payload: dict) -> dict:
             context_text(utterances, i, CONFIG.context_window)
             for i in range(len(utterances))
         ]
-        assignment = greedy_route(
-            [u.text for u in utterances], soap_probs(classifier, texts)
-        )
+        assignment = _route(router, utterances, soap_probs(classifier, texts))
 
         sections: dict[str, str] = {}
         for s in SOAP_SECTIONS:
@@ -156,7 +189,11 @@ def _generate(payload: dict) -> dict:
                 else ""
             )
 
-    return {"sections": sections, "routed": assignment}
+    routed = [
+        {"speaker": u.speaker, "text": u.text, "section": a}
+        for u, a in zip(utterances, assignment)
+    ]
+    return {"sections": sections, "routed": routed, "router": router}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -236,7 +273,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8000)
     parser.add_argument("--host", default="127.0.0.1")
+    parser.add_argument("--router", choices=list(ROUTERS), default=DEFAULT_ROUTER)
     args = parser.parse_args()
+    _STATE["default_router"] = args.router
 
     threading.Thread(target=_load_models, daemon=True).start()
 

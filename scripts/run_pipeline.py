@@ -46,6 +46,11 @@ def main() -> None:
         action="store_true",
         help="skip generation and save assignments only; not valid with --search beam",
     )
+    parser.add_argument("--alpha", type=float, default=None, help="prior correction, default CONFIG")
+    parser.add_argument("--mu", type=float, default=None, help="coverage bonus, default CONFIG")
+    parser.add_argument(
+        "--no-transitions", action="store_true", help="viterbi without the transition term"
+    )
     args = parser.parse_args()
     set_seed()
     if args.routing_only and args.search == "beam":
@@ -58,19 +63,28 @@ def main() -> None:
 
         generator = FlanT5Generator.load(RESULTS_DIR / "generation" / "flan_t5")
     routing_model = None
+    routing_settings: dict = {}
     if args.search in ("viterbi", "vote"):
         routing_model = load_routing_model(ROUTING_MODEL_PATH)
-        print(
-            f"Routing: alpha={CONFIG.routing_alpha} mu={CONFIG.routing_mu} "
-            f"transitions={CONFIG.routing_use_transitions}"
-        )
+        routing_settings = {"alpha": CONFIG.routing_alpha if args.alpha is None else args.alpha}
+        if args.search == "viterbi":
+            routing_settings["mu"] = CONFIG.routing_mu if args.mu is None else args.mu
+            routing_settings["use_transitions"] = (
+                CONFIG.routing_use_transitions and not args.no_transitions
+            )
+        print(f"Routing: {routing_settings}")
 
     examples = load_cached(args.split)
     if args.limit:
         examples = examples[: args.limit]
 
     outputs = run_pipeline(
-        examples, classifier, generator, search=args.search, routing_model=routing_model
+        examples,
+        classifier,
+        generator,
+        search=args.search,
+        routing_model=routing_model,
+        routing_overrides=routing_settings,
     )
     predictions = [
         {
@@ -87,7 +101,12 @@ def main() -> None:
     out_path = out_dir / f"{args.split}_{method}_predictions.json"
     out_path.write_text(
         json.dumps(
-            {"split": args.split, "method": method, "predictions": predictions},
+            {
+                "split": args.split,
+                "method": method,
+                "routing": routing_settings,
+                "predictions": predictions,
+            },
             indent=2,
         )
     )

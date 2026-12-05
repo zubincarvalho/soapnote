@@ -7,6 +7,7 @@ into S/O/A/P sections by header. Requires the OPENAI_API_KEY environment variabl
 from __future__ import annotations
 
 import logging
+import re
 
 from src.config import CONFIG
 from src.data.preprocessing import split_note_into_sections
@@ -18,6 +19,35 @@ PROMPT_TEMPLATE = (
     "four sections labeled S, O, A, P. Do not invent clinical content not present "
     "in the dialogue. Conversation: {dialogue}"
 )
+
+
+SECTION_WORDS = {"subjective": "S", "objective": "O", "assessment": "A", "plan": "P"}
+_MARKDOWN_RE = re.compile(r"[*#]+")
+# A header-only line such as "S: Subjective", "S (Subjective)", "Subjective:" or "S:".
+_HEADER_RE = re.compile(
+    r"^(?:([SOAP])\s*(?:[:\-]|\()?\s*)?(subjective|objective|assessment|plan)?\)?\s*:?$",
+    re.IGNORECASE,
+)
+
+
+def normalize_note(note: str) -> str:
+    """Strip markdown and rewrite header-only lines as "S:", "O:", "A:" or "P:".
+
+    GPT writes headers like "**S: Subjective**", which split_note_into_sections
+    does not match. Body lines keep their text with markdown emphasis removed.
+    """
+    out: list[str] = []
+    for line in note.splitlines():
+        text = _MARKDOWN_RE.sub("", line).strip()
+        match = _HEADER_RE.match(text) if text else None
+        if match and (match.group(1) or match.group(2)):
+            letter = match.group(1) or SECTION_WORDS[match.group(2).lower()]
+            word = match.group(2)
+            if not match.group(1) or not word or SECTION_WORDS[word.lower()] == letter.upper():
+                out.append(f"{letter.upper()}:")
+                continue
+        out.append(text)
+    return "\n".join(out)
 
 
 def _client():
@@ -39,7 +69,7 @@ def generate_note(dialogue: str, client=None) -> str:
 
 def generate_sections(dialogue: str, client=None) -> dict[str, str]:
     """Return the parsed S/O/A/P section dict for one dialogue."""
-    return split_note_into_sections(generate_note(dialogue, client))
+    return split_note_into_sections(normalize_note(generate_note(dialogue, client)))
 
 
 def run_baseline(dialogues: list[str]) -> list[dict[str, str]]:
