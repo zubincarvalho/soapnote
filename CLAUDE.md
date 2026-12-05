@@ -2,7 +2,7 @@
 
 ## Project: Automated SOAP Note Generation from Doctor-Patient Conversations
 
-This project builds a system to convert doctor-patient conversation transcripts into structured four-section SOAP notes (Subjective, Objective, Assessment, Plan). The implementation must align with the project's design report. All design decisions below come from that report and reviewer feedback. Do not silently deviate.
+This is a Stanford CS221 project that builds a system to convert doctor-patient conversation transcripts into structured four-section SOAP notes (Subjective, Objective, Assessment, Plan). The implementation must align with the project's progress report. All design decisions below come from that report and from TA feedback. Do not silently deviate.
 
 ---
 
@@ -24,7 +24,7 @@ This project builds a system to convert doctor-patient conversation transcripts 
 
 ## 2. Architecture
 
-The system is a two-stage pipeline with a search-based routing component. This structure mirrors the design report exactly. Do not collapse the stages into a single end-to-end model.
+The system is a two-stage pipeline with a search-based routing component. This structure mirrors the progress report exactly. Do not collapse the stages into a single end-to-end model.
 
 ### Stage 1: Utterance-Level Section Classification
 - **Input:** sequence of utterances $u_1, \ldots, u_n$ with speaker labels
@@ -93,7 +93,7 @@ Roughly 8% of training notes contain only two or three populated sections (typic
 
 ---
 
-## 4. Baseline (Updated per Reviewer Feedback)
+## 4. Baseline (Updated per TA Feedback)
 
 **Do not implement a regex-based baseline.** The TA flagged that a lightweight prompted LLM gives a stronger and more realistic floor. Implement:
 
@@ -258,7 +258,7 @@ Build in this order. Do not start a later phase until the previous one runs end-
 
 ## 10. Key Decisions to Honor (Non-Negotiable)
 
-These came directly from the design report and reviewer feedback. Do not change without explicit approval.
+These came directly from the progress report and TA feedback. Do not change without explicit approval.
 
 1. **Two-stage pipeline structure.** Do not replace with end-to-end fine-tuning.
 2. **Zero-shot GPT-4o-mini as the baseline.** Not regex. Not few-shot. Not fine-tuned.
