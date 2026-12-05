@@ -65,5 +65,5 @@ Work in order. Mark each `[x]` when done and its check passes. Log every run and
 
 - [x] **T9 Generation.** Retrain FLAN-T5 if weights are missing, run the full pipeline with the best router on `validation`, and report ROUGE-L and BERTScore per section.
 - [x] **T10 Zero-shot baseline.** Needs `OPENAI_API_KEY`. Run `scripts/run_baseline.py` on `validation` and evaluate it.
-- [ ] **T11 Final test.** Evaluate the best config once on `test_chat` and `test_sum`.
-- [ ] **T12 Results writeup.** Update `results/RESULTS.md` with a fall section, real numbers only.
+- [x] **T11 Final test.** Evaluate the best config once on `test_chat` and `test_sum`.
+- [x] **T12 Results writeup.** Update `results/RESULTS.md` with a fall section, real numbers only.

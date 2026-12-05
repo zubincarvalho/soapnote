@@ -1,0 +1,115 @@
+=== test_sum tfidf vote start Fri Dec  4 23:03:17 PST 2026
+  if eos_token_id is not None and torch.isin(elements=eos_token_id, test_elements=pad_token_id).any():
+INFO pipeline processed 25/200
+INFO pipeline processed 50/200
+INFO pipeline processed 75/200
+INFO pipeline processed 100/200
+INFO pipeline processed 125/200
+INFO pipeline processed 150/200
+INFO pipeline processed 175/200
+INFO pipeline processed 200/200
+Routing: {'alpha': 0.5}
+Wrote 200 predictions to /Users/zubincarvalho/soapnotegenerator/results/pipeline/test_sum_tfidf_vote_predictions.json
+Evaluate with: python scripts/evaluate.py --predictions /Users/zubincarvalho/soapnotegenerator/results/pipeline/test_sum_tfidf_vote_predictions.json --split test_sum
+INFO Using default tokenizer.
+Some weights of RobertaModel were not initialized from the model checkpoint at roberta-large and are newly initialized: ['roberta.pooler.dense.bias', 'roberta.pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+
+=== Metrics for results/pipeline/test_sum_tfidf_vote_predictions.json (test_sum) ===
+ROUGE-L overall: 0.2711
+  ROUGE-L S: 0.2661
+  ROUGE-L O: 0.2471
+  ROUGE-L A: 0.0312
+  ROUGE-L P: 0.1241
+BERTScore F1: 0.8770
+Section accuracy overall: 0.9355
+  Section acc S: 0.9809
+  Section acc O: 0.5357
+  Section acc A: 0.3125
+  Section acc P: 0.5000
+Routing over 915 entity utterances:
+  S: recall 0.9809 (823/839)  precision 0.9648 (823/853)  F1 0.9728
+  O: recall 0.5357 (15/28)  precision 0.6250 (15/24)  F1 0.5769
+  A: recall 0.3125 (10/32)  precision 0.3704 (10/27)  F1 0.3390
+  P: recall 0.5000 (8/16)  precision 0.7273 (8/11)  F1 0.5926
+Macro F1: 0.6203
+
+Wrote metrics to results/pipeline/test_sum_tfidf_vote_metrics.json
+=== test_sum tfidf vote done Fri Dec  4 23:14:20 PST 2026
+=== test_sum tfidf greedy start Fri Dec  4 23:14:20 PST 2026
+  if eos_token_id is not None and torch.isin(elements=eos_token_id, test_elements=pad_token_id).any():
+INFO pipeline processed 25/200
+INFO pipeline processed 50/200
+INFO pipeline processed 75/200
+INFO pipeline processed 100/200
+INFO pipeline processed 125/200
+INFO pipeline processed 150/200
+INFO pipeline processed 175/200
+INFO pipeline processed 200/200
+Wrote 200 predictions to /Users/zubincarvalho/soapnotegenerator/results/pipeline/test_sum_tfidf_greedy_predictions.json
+Evaluate with: python scripts/evaluate.py --predictions /Users/zubincarvalho/soapnotegenerator/results/pipeline/test_sum_tfidf_greedy_predictions.json --split test_sum
+INFO Using default tokenizer.
+Some weights of RobertaModel were not initialized from the model checkpoint at roberta-large and are newly initialized: ['roberta.pooler.dense.bias', 'roberta.pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+
+=== Metrics for results/pipeline/test_sum_tfidf_greedy_predictions.json (test_sum) ===
+ROUGE-L overall: 0.2711
+  ROUGE-L S: 0.2765
+  ROUGE-L O: 0.1012
+  ROUGE-L A: 0.0378
+  ROUGE-L P: 0.0026
+BERTScore F1: 0.8772
+Section accuracy overall: 0.9158
+  Section acc S: 0.9905
+  Section acc O: 0.1429
+  Section acc A: 0.0625
+  Section acc P: 0.0625
+Routing over 915 entity utterances:
+  S: recall 0.9905 (831/839)  precision 0.9264 (831/897)  F1 0.9574
+  O: recall 0.1429 (4/28)  precision 0.6667 (4/6)  F1 0.2353
+  A: recall 0.0625 (2/32)  precision 0.1818 (2/11)  F1 0.0930
+  P: recall 0.0625 (1/16)  precision 1.0000 (1/1)  F1 0.1176
+Macro F1: 0.3508
+
+Wrote metrics to results/pipeline/test_sum_tfidf_greedy_metrics.json
+=== test_sum tfidf greedy done Fri Dec  4 23:25:35 PST 2026
+=== test_sum tfidf viterbi start Fri Dec  4 23:25:35 PST 2026
+  if eos_token_id is not None and torch.isin(elements=eos_token_id, test_elements=pad_token_id).any():
+INFO pipeline processed 25/200
+INFO pipeline processed 50/200
+INFO pipeline processed 75/200
+INFO pipeline processed 100/200
+INFO pipeline processed 125/200
+INFO pipeline processed 150/200
+INFO pipeline processed 175/200
+INFO pipeline processed 200/200
+Routing: {'alpha': 0.5, 'mu': 2.0, 'use_transitions': True}
+Wrote 200 predictions to /Users/zubincarvalho/soapnotegenerator/results/pipeline/test_sum_tfidf_viterbi_predictions.json
+Evaluate with: python scripts/evaluate.py --predictions /Users/zubincarvalho/soapnotegenerator/results/pipeline/test_sum_tfidf_viterbi_predictions.json --split test_sum
+INFO Using default tokenizer.
+Some weights of RobertaModel were not initialized from the model checkpoint at roberta-large and are newly initialized: ['roberta.pooler.dense.bias', 'roberta.pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+
+=== Metrics for results/pipeline/test_sum_tfidf_viterbi_predictions.json (test_sum) ===
+ROUGE-L overall: 0.2675
+  ROUGE-L S: 0.2695
+  ROUGE-L O: 0.2010
+  ROUGE-L A: 0.1209
+  ROUGE-L P: 0.0720
+BERTScore F1: 0.8762
+Section accuracy overall: 0.9355
+  Section acc S: 0.9833
+  Section acc O: 0.4286
+  Section acc A: 0.4062
+  Section acc P: 0.3750
+Routing over 915 entity utterances:
+  S: recall 0.9833 (825/839)  precision 0.9627 (825/857)  F1 0.9729
+  O: recall 0.4286 (12/28)  precision 0.7059 (12/17)  F1 0.5333
+  A: recall 0.4062 (13/32)  precision 0.3824 (13/34)  F1 0.3939
+  P: recall 0.3750 (6/16)  precision 0.8571 (6/7)  F1 0.5217
+Macro F1: 0.6055
+
+Wrote metrics to results/pipeline/test_sum_tfidf_viterbi_metrics.json
+=== test_sum tfidf viterbi done Fri Dec  4 23:36:36 PST 2026
+=== ALL DONE Fri Dec  4 23:36:36 PST 2026
+exit 0

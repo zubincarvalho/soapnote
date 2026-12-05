@@ -139,3 +139,21 @@ Baseline for the success criteria: tfidf greedy macro F1 0.3698 and S precision 
 - `web/app.py` routes with the structured router, Viterbi by default, and Greedy or Vote from a new Router control. `--router` sets the default. The response has `routed`, one entry per utterance with speaker, text and section, shown in a Routing panel under the note. Section text is still grounded in the form fields as before.
 - Added `tests/test_web_demo.py` with stub models. Checked against the real models on port 8000: all three routers return 200 and an unknown router returns 422.
 - pytest: 97 passed.
+
+## T11 Final test
+
+- Zubin approved T11 in chat on 2026-12-04. Ran `scripts/run_final_test.sh` once per test set, both in parallel, with settings fixed from validation beforehand: TF-IDF greedy, Viterbi at α 0.5, μ 2.0 with transitions on, and the vote at α 0.5. The script refuses to run unless `FINAL_TEST_GO=1` is set. Logs: `results/routing/logs/t11_test_{chat,sum}.log`. Both exited 0.
+- `test_sum`, 200 dialogues, gold support S 839, O 28, A 32, P 16:
+  - Greedy: macro F1 0.3508, O, A and P recall 0.143, 0.062, 0.062, S precision 0.926, ROUGE-L 0.2711, BERTScore 0.8772.
+  - Viterbi: macro F1 0.6055, recall 0.429, 0.406, 0.375, S precision 0.963, ROUGE-L 0.2675, BERTScore 0.8762.
+  - Vote: macro F1 0.6203, recall 0.536, 0.312, 0.500, S precision 0.965, ROUGE-L 0.2711, BERTScore 0.8770.
+- `test_chat`, 200 dialogues, gold support S 775, O 14, A 21, P 25:
+  - Greedy: macro F1 0.3734, recall 0.357, 0.000, 0.040, S precision 0.939, ROUGE-L 0.2745, BERTScore 0.8783.
+  - Viterbi: macro F1 0.4510, recall 0.643, 0.333, 0.040, S precision 0.983, ROUGE-L 0.2746, BERTScore 0.8779.
+  - Vote: macro F1 0.4654, recall 0.786, 0.238, 0.120, S precision 0.989, ROUGE-L 0.2791, BERTScore 0.8787.
+- Routing improves over greedy on both test sets. On `test_sum` both structured routers get O, A and P recall above 0.30. On `test_chat` P recall stays low for both, and A recall is 0.333 for Viterbi and 0.238 for the vote. ROUGE-L moves by at most 0.0046 against greedy.
+
+## T12 Results writeup
+
+- Added `scripts/build_results.py`, which writes `results/RESULTS.md` from the metrics files only and marks any missing run pending. It replaces the spring tables: beam was not rerun, so it is left out, and the spring classifier comparison and error tables are replaced by pointers to `ABLATION.md` and `ERRORS.md`.
+- pytest: 97 passed.

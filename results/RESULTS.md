@@ -35,17 +35,17 @@ Run once with `scripts/run_final_test.sh`. Settings were fixed from validation b
 
 | Classifier | Routing | Setting | ROUGE-L | R-L S | R-L O | R-L A | R-L P | BERTScore F1 | Macro F1 | Section acc |
 |---|---|---|---|---|---|---|---|---|---|---|
-| TF-IDF + LR | Greedy | n/a | pending | pending | pending | pending | pending | pending | pending | pending |
-| TF-IDF + LR | Viterbi, full | n/a | pending | pending | pending | pending | pending | pending | pending | pending |
-| TF-IDF + LR | Dialogue vote | n/a | pending | pending | pending | pending | pending | pending | pending | pending |
+| TF-IDF + LR | Greedy | n/a | 0.2745 | 0.2710 | 0.0913 | 0.0000 | 0.1111 | 0.8783 | 0.3734 | 0.9329 |
+| TF-IDF + LR | Viterbi, full | α=0.5, μ=2.0, T on | 0.2746 | 0.2587 | 0.2525 | 0.0427 | 0.1111 | 0.8779 | 0.4510 | 0.9162 |
+| TF-IDF + LR | Dialogue vote | α=0.5 | 0.2791 | 0.2560 | 0.3178 | 0.0591 | 0.1667 | 0.8787 | 0.4654 | 0.9150 |
 
 ### test_sum
 
 | Classifier | Routing | Setting | ROUGE-L | R-L S | R-L O | R-L A | R-L P | BERTScore F1 | Macro F1 | Section acc |
 |---|---|---|---|---|---|---|---|---|---|---|
-| TF-IDF + LR | Greedy | n/a | pending | pending | pending | pending | pending | pending | pending | pending |
-| TF-IDF + LR | Viterbi, full | n/a | pending | pending | pending | pending | pending | pending | pending | pending |
-| TF-IDF + LR | Dialogue vote | n/a | pending | pending | pending | pending | pending | pending | pending | pending |
+| TF-IDF + LR | Greedy | n/a | 0.2711 | 0.2765 | 0.1012 | 0.0378 | 0.0026 | 0.8772 | 0.3508 | 0.9158 |
+| TF-IDF + LR | Viterbi, full | α=0.5, μ=2.0, T on | 0.2675 | 0.2695 | 0.2010 | 0.1209 | 0.0720 | 0.8762 | 0.6055 | 0.9355 |
+| TF-IDF + LR | Dialogue vote | α=0.5 | 0.2711 | 0.2661 | 0.2471 | 0.0312 | 0.1241 | 0.8770 | 0.6203 | 0.9355 |
 
 ## Detail
 
