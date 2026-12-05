@@ -46,7 +46,7 @@ Work in order. Mark each `[x]` when done and its check passes. Log every run and
   Save `results/routing/sweep_tfidf.json`, and run the same sweep with BioBERT if its weights are available.
   Check: every config reports per-section recall and precision, macro F1 and overall accuracy.
 
-- [ ] **T7 Ablation table.** From the sweep, fill the table below in `results/routing/ABLATION.md`, using the best α and μ by validation macro F1:
+- [x] **T7 Ablation table.** From the sweep, fill the table below in `results/routing/ABLATION.md`, using the best α and μ by validation macro F1:
 
   | Routing | O rec | A rec | P rec | S prec | Macro F1 |
   |---|---|---|---|---|---|

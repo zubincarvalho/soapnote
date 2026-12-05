@@ -90,3 +90,11 @@ Baseline for the success criteria: tfidf greedy macro F1 0.3698 and S precision 
 - BioBERT best Viterbi is alpha 0.75, mu 2.0, transitions on, at 0.5852. BioBERT's best vote is alpha 0.75 at 0.5305.
 - Finding: transitions alone hurt. With alpha 0 and mu 0, Viterbi with transitions routes everything to S, with O, A and P recall 0/7, 0/20, 0/17 and macro F1 0.2352, below greedy's 0.3698. Fitted START rows: Doctor S 0.8539, Patient S 0.9588. Self-transitions: S 0.9987 Doctor and 0.9984 Patient, against O 0.9062 Doctor and 0.4000 Patient. The START row re-applies the class prior, and the smoothed self-transitions of the rare sections charge a per-utterance penalty. Prior correction at alpha ≥ 0.5 is what offsets this.
 - Set the `CONFIG` defaults to the TF-IDF best full Viterbi: `routing_alpha` 0.5, `routing_mu` 2.0, `routing_use_transitions` True. pytest: 90 passed.
+
+## T7 Ablation table
+
+- Added `scripts/build_ablation.py`. It reads `sweep_{tfidf,biobert}.json` and the spring beam routing metrics from T2, `results/pipeline/validation_{tfidf,biobert}_beam_routing_metrics.json`, picks each row by validation macro F1 within its family, judges the criteria, and writes `results/routing/ABLATION.md`. The Findings section at the end of that file was written by hand from the generated numbers.
+- TF-IDF results, macro F1: greedy 0.3698, spring beam 0.3722, transitions only 0.2352, + prior correction 0.6171 at α 0.5, full 0.6567 at α 0.5 and μ 2.0, vote 0.6804 at α 0.5.
+- BioBERT results, macro F1: greedy 0.3386, spring beam 0.2983, transitions only 0.2352, + prior correction 0.5122 at α 0.75, full 0.5852 at α 0.75 and μ 2.0, vote 0.5305 at α 0.75.
+- Criteria for the TF-IDF full Viterbi: macro F1 met. O, A and P recall above 0.30 met, at 4/7, 9/20 and 10/17. S precision met, rising from 0.8969 to 0.9686. ROUGE-L pending until T9. The TF-IDF vote meets the same three. With BioBERT, full Viterbi meets all three, and the vote misses O recall at 1/7.
+- The vote wins for TF-IDF. μ 0 does not win: μ 2.0, the top of the grid, is best for both classifiers.
