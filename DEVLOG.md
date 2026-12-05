@@ -28,3 +28,24 @@ Result: the audit confirms every "Known data facts" item in CLAUDE.md.
 - Alignment threshold: overlap takes only the values 0.0 and 1.0. Thresholds 0.01 through 1.0 all give 5427 train and 393 validation non-none labels. Cached labels match a recomputation at 0.5 for all 10735 train and 776 validation utterances.
 
 pytest: 19 passed.
+
+## T2
+
+Added `section_precision`, `f1_score` and `routing_metrics` to `src/evaluation/section_accuracy.py`. Existing functions are unchanged. Precision for section k: among entity utterances, gold not `none`, that are predicted k, the fraction whose gold is k. A section never predicted on an entity gets precision 0.0. Macro F1 is the unweighted mean of the S, O, A and P F1 scores. Gold `none` utterances are excluded.
+
+`scripts/evaluate.py` now prints and saves a `routing` block with recall, precision, F1, macro F1 and the raw counts. New `--no-rouge` flag skips ROUGE-L and BERTScore and writes `<name>_routing_metrics.json`, so the spring `<name>_metrics.json` files are not overwritten. New `--out` flag overrides the path. It also warns when a prediction has no full-length assignment.
+
+Tests: `tests/test_routing_metrics.py` with a hand-computed 9-utterance example, macro F1 29/56, including A never predicted on an entity, so precision 0.0 without error. pytest: 25 passed.
+
+Ran `.venv/bin/python scripts/evaluate.py --predictions results/pipeline/<name>_predictions.json --split validation --no-rouge` on the four spring files. 393 entity utterances in each. Recall is identical to `section_accuracy` in the saved spring metrics for all four files.
+
+| Predictions | S rec | O rec | A rec | P rec | S prec | O prec | A prec | P prec | Macro F1 |
+|---|---|---|---|---|---|---|---|---|---|
+| tfidf greedy | 0.9971 (348/349) | 0.1429 (1/7) | 0.1000 (2/20) | 0.0588 (1/17) | 0.8969 (348/388) | 1.0000 (1/1) | 0.6667 (2/3) | 1.0000 (1/1) | 0.3698 |
+| tfidf beam | 1.0000 (349/349) | 0.1429 (1/7) | 0.1000 (2/20) | 0.0588 (1/17) | 0.8972 (349/389) | 1.0000 (1/1) | 1.0000 (2/2) | 1.0000 (1/1) | 0.3722 |
+| biobert greedy | 0.9943 (347/349) | 0.1429 (1/7) | 0.1000 (2/20) | 0.0000 (0/17) | 0.8990 (347/386) | 1.0000 (1/1) | 0.4000 (2/5) | 0.0000 (0/1) | 0.3386 |
+| biobert beam | 0.9971 (348/349) | 0.1429 (1/7) | 0.0000 (0/20) | 0.0000 (0/17) | 0.8946 (348/389) | 1.0000 (1/1) | 0.0000 (0/3) | 0.0000 (0/0) | 0.2983 |
+
+Per-section F1, tfidf greedy: S 0.9444, O 0.2500, A 0.1739, P 0.1111. tfidf beam: S 0.9458, O 0.2500, A 0.1818, P 0.1111. biobert greedy: S 0.9442, O 0.2500, A 0.1600, P 0.0000. biobert beam: S 0.9431, O 0.2500, A 0.0000, P 0.0000.
+
+Baseline for the success criteria: tfidf greedy macro F1 0.3698 and S precision 0.8969.
