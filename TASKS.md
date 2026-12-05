@@ -23,10 +23,10 @@ Work in order. Mark each `[x]` when done and its check passes. Log every run and
 - [x] **T2 Metrics.** Add per-section precision and macro F1 to `src/evaluation/section_accuracy.py` with tests. Update `scripts/evaluate.py` to print and save them.
   Check: tests cover a hand-computed example. Recompute macro F1 for the saved spring greedy and beam predictions in `results/pipeline/*_predictions.json` and log it.
 
-- [ ] **T3 Routing model fit.** In `src/search/structured_routing.py`, implement `fit_routing_model`, `correct_priors` and JSON save and load. Fit on `train`.
+- [x] **T3 Routing model fit.** In `src/search/structured_routing.py`, implement `fit_routing_model`, `correct_priors` and JSON save and load. Fit on `train`.
   Check: priors sum to 1, every transition row sums to 1, and the model is saved to `results/routing/routing_model.json`.
 
-- [ ] **T4 Viterbi decoder.** Implement `viterbi_route` over the 32 augmented states, plus `vote_route`.
+- [x] **T4 Viterbi decoder.** Implement `viterbi_route` over the 32 augmented states, plus `vote_route`.
   Check: add tests in `tests/test_structured_routing.py`:
   - Viterbi matches brute-force search over all 4^m assignments for random inputs with m ≤ 6, both with and without the coverage term
   - with α = 0, μ = 0 and uniform transitions, Viterbi equals greedy
