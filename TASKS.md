@@ -37,7 +37,7 @@ Work in order. Mark each `[x]` when done and its check passes. Log every run and
 
 ## Experiments
 
-- [ ] **T6 Sweep.** Write `scripts/tune_structured_routing.py`. It is routing-only, so no generator is needed. Grid on `validation`:
+- [x] **T6 Sweep.** Write `scripts/tune_structured_routing.py`. It is routing-only, so no generator is needed. Grid on `validation`:
   - α ∈ {0, 0.25, 0.5, 0.75, 1.0}
   - μ ∈ {0, 0.5, 1, 2}
   - transitions on or off

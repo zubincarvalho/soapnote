@@ -120,9 +120,10 @@ class Config:
     coherence_lambda: float = 0.5
 
     # Structured routing: prior-correction exponent alpha in [0, 1] and coverage
-    # bonus mu. Tuned on validation macro F1 by scripts/tune_structured_routing.py.
-    routing_alpha: float = 0.0
-    routing_mu: float = 0.0
+    # bonus mu. Best full Viterbi config for TF-IDF by validation macro F1 in
+    # results/routing/sweep_tfidf.json, from scripts/tune_structured_routing.py.
+    routing_alpha: float = 0.5
+    routing_mu: float = 2.0
     routing_use_transitions: bool = True
 
     # Baseline
