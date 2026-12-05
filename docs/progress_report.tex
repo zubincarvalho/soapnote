@@ -1,0 +1,156 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[table]{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\setlist{nosep,leftmargin=1.5em}
+\titlespacing*{\section}{0pt}{9pt}{4pt}
+\titlespacing*{\subsection}{0pt}{6pt}{3pt}
+\setlength{\parskip}{4pt}
+\newcommand{\pend}[1]{\textcolor{red!70!black}{#1}}
+
+\title{\vspace{-1.2cm}Automated SOAP Note Generation from Doctor-Patient Conversations:\\ Structured Section Routing\\[4pt]\large Stanford CS221 Project Progress Report}
+\author{Zubin Carvalho \quad \texttt{zubinc@stanford.edu}\\Department of Computer Science, Stanford University}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+\vspace{-0.6cm}
+
+\section{Check-in Meeting Acknowledgement}
+\vspace{1.5cm}
+
+\section{Introduction and Literature Review}
+Physicians spend one to two hours on documentation for every hour of patient care \cite{sinsky}, and the standard format for that documentation is the SOAP note: Subjective, Objective, Assessment and Plan. This project builds a system that takes a doctor-patient conversation transcript and produces a four-section SOAP note, using the public MTS-Dialog dataset \cite{mts}. The task is the core product of clinical AI companies such as Abridge, Nuance DAX and Suki.
+
+This quarter's contribution is the routing search between utterance classification and section generation. The data pipeline, classifiers and FLAN-T5 generator it builds on come from my Spring 2026 project on the same task.
+
+\textbf{Related work.} Krishna et al.~\cite{krishna} introduced CLUSTER2SENT, which extracts noteworthy utterances per SOAP subsection, clusters utterances that support the same summary sentence, and generates one sentence per cluster with a section-conditioned T5. Pushing more work onto the extractive stage improved ROUGE monotonically, reaching ROUGE-1 of 57.51 on the proprietary Abridge corpus. Our pipeline uses the same extract-then-generate decomposition, but on a public dataset without per-sentence evidence annotations, so section labels come from weaker alignment-based supervision.
+
+Ben Abacha et al.~\cite{mts} released MTS-Dialog with fine-tuned BART and FLAN-T5 baselines reaching ROUGE-L between 0.38 and 0.42, and top MEDIQA-Chat 2023 systems \cite{mediqa} reached about 0.45 with retrieval and ensembling. NoteChat \cite{notechat} improves generation with synthetic data from cooperating LLM agents. These works focus on end-to-end generation. Our focus is narrower: the routing decision, framed as structured prediction over a sequence. That makes it a direct application of CS221 search and Markov model decoding, and it allows per-section error analysis that end-to-end systems do not expose.
+
+\section{Main Approach}
+\subsection{Dataset}
+MTS-Dialog \cite{mts} contains 1,700 doctor-patient dialogue and note pairs: 1,201 training, 100 validation, and two 200-pair test sets from MEDIQA-Chat 2023 and MEDIQA-Sum 2023. The dialogues are synthetic and de-identified and need no access approval. Preprocessing normalizes speaker tags to Doctor and Patient, splits each note into the four sections by header patterns, and builds per-utterance labels by aligning note entities back to dialogue spans with a token-overlap Jaccard threshold of 0.5.
+
+This supervision is heavily skewed. Under the 0.5 threshold, about 95\% of entity-bearing utterances are labeled Subjective. Objective, Assessment and Plan content is usually stated by the doctor in paraphrase, so it rarely clears the overlap threshold. Any router trained on these labels is pushed toward predicting Subjective, which is the failure the routing search is designed to correct.
+
+\subsection{Baseline}
+The baseline is the pipeline with greedy routing: each utterance goes to the section with the highest TF-IDF logistic regression probability, and FLAN-T5-base, fine-tuned for 3 epochs, writes each section. A beam search variant with width $K=4$, scored by classifier confidence plus FLAN-T5 coherence, is included as a second baseline. Its results are in Section 5.3. A zero-shot GPT-4o-mini baseline, which gets the full dialogue and a four-section template, is implemented and will be run this quarter as an end-to-end reference.
+
+\subsection{Pipeline}
+Stage 1 gives a distribution $p(y_i \mid u_i, \text{context})$ over $\{S,O,A,P,\textit{none}\}$ for each utterance $u_i$ using a symmetric window of neighbors. Stage 2 concatenates the utterances routed to each section and generates that section with FLAN-T5-base. The contribution of this project is the search between them.
+
+\subsection{Routing as Exact Decoding over an Augmented State Space}
+Let the dialogue have spans $s_1,\dots,s_m$ with speakers $r_i \in \{\text{Doctor},\text{Patient}\}$. An assignment maps each span to a section $a_i \in \{S,O,A,P\}$. The new score has three parts.
+
+\textbf{Prior-corrected emissions.} The classifier's posterior absorbs the skewed training prior $\pi_k$. Dividing it out gives a quantity closer to a likelihood ratio:
+\[
+\tilde p(k \mid s_i) \;\propto\; \frac{p(k \mid s_i)}{\pi_k^{\alpha}}, \qquad \alpha \in [0,1],
+\]
+where $\alpha = 0$ recovers the raw classifier emissions and $\alpha = 1$ removes the prior entirely.
+
+\textbf{Speaker-conditioned transitions.} Section labels follow the structure of a visit: history from the patient early, then exam findings, impression and plan from the doctor. We estimate $T(a_i \mid a_{i-1}, r_i)$ from training label sequences with add-one smoothing.
+
+\textbf{Section coverage.} Most reference notes populate more than one section, but the baseline router almost never uses O, A or P. Let $C(a) \subseteq \{O,A,P\}$ be the sections that receive at least one span. The full objective is
+\[
+\text{score}(a) = \sum_{i=1}^{m} \Big[ \log \tilde p(a_i \mid s_i) + \log T(a_i \mid a_{i-1}, r_i) \Big] + \mu \, |C(a)|.
+\]
+
+\textbf{Exact search.} The coverage term depends on the whole assignment, so it does not factor over adjacent spans. We restore the Markov property by augmenting the state to $z_i = (a_i, C_i)$, where $C_i$ is the set of O, A and P sections used through span $i$. There are $4 \times 2^3 = 32$ states, and the coverage bonus is added at the final step. Viterbi over this state space finds the exact maximizer in $O(32 \cdot 4 \cdot m)$ time, which replaces approximate beam search with an exact answer at lower cost. The FLAN-T5 coherence term is not used: in the beam search baseline it never changed a decision at any weight, and it needs a generator forward pass for every partial hypothesis.
+
+\textbf{Concrete example.} Take a patient turn ``I have had a bad headache on the left side for three days'' followed by a doctor turn ``BP is 124/80, HR 74.'' With illustrative values, say the classifier gives the vitals turn $p(S)=0.9$ and $p(O)=0.1$ because nearly all training labels are S, and the priors are $\pi_S = 0.95$ and $\pi_O = 0.02$. Under $\alpha = 1$ the corrected scores are proportional to $0.95$ for S and $5.0$ for O, so the emission alone now favors Objective. The transition $T(O \mid S, \text{Doctor})$ and the coverage bonus for using O push in the same direction. Under greedy routing the same turn stays in Subjective.
+
+\subsection{Tuning and Risks}
+$\alpha$, $\mu$ and the transition smoothing are tuned by grid search on the validation split, with the MEDIQA test sets held out. The main risk is over-correction: a large $\alpha$ or $\mu$ can raise O, A and P recall by routing Subjective content into the wrong section. For that reason, tuning and reporting use per-section precision alongside recall, not overall accuracy, which the baseline results show is dominated by Subjective.
+
+\section{Initial User Testing and Prototype}
+This project is on the research track, so this section does not apply. The pipeline is evaluated offline against reference notes, as described in Section 5.
+
+\section{Evaluation Metric and Success Criteria}
+\subsection{Metrics}
+The primary metric is ROUGE-L F1 \cite{rouge}, as used in MEDIQA-Chat 2023:
+\[
+\text{ROUGE-L}_{F1} = \frac{2RP}{R+P}, \qquad R = \frac{\text{LCS}(X,Y)}{|Y|}, \qquad P = \frac{\text{LCS}(X,Y)}{|X|}.
+\]
+BERTScore F1 \cite{bertscore} is secondary and credits clinical paraphrases such as ``unilateral cephalgia'' and ``left-sided headache.'' Routing is measured by per-section recall and precision of aligned clinical entities, plus macro-averaged F1 over S, O, A and P, so that the three minority sections count equally with Subjective. A spot-check of 20 generated notes for hallucinated facts and section mismatches is planned for the final report.
+
+\subsection{Success Criteria}
+The routing search succeeds if, against the greedy baseline on the validation split:
+\begin{itemize}
+  \item macro F1 over S, O, A and P improves;
+  \item recall for each of Objective, Assessment and Plan rises above 0.30, up from 0.06 to 0.14;
+  \item Subjective precision does not drop by more than 0.05, so gains do not come from moving Subjective content into the wrong section;
+  \item overall ROUGE-L of the generated note does not fall below the baseline's 0.278.
+\end{itemize}
+
+\subsection{Current Results}
+All numbers are on the 100-dialogue MTS-Dialog validation split with seed 42. Baseline rows are measured; rows for the new search are \pend{pending} until it is run.
+
+\begin{center}
+\small
+\begin{tabular}{llccc}
+\toprule
+Classifier & Routing & ROUGE-L & BERTScore F1 & Section acc. \\
+\midrule
+TF-IDF + LR & greedy & 0.2784 & 0.8831 & 0.8957 \\
+TF-IDF + LR & beam, $K{=}4$ & 0.2785 & 0.8829 & 0.8982 \\
+BioBERT & greedy & 0.2783 & 0.8831 & 0.8906 \\
+BioBERT & beam, $K{=}4$ & 0.2784 & 0.8831 & 0.8880 \\
+TF-IDF + LR & Viterbi, full & \pend{pending} & \pend{pending} & \pend{pending} \\
+\bottomrule
+\end{tabular}
+
+\vspace{6pt}
+\begin{tabular}{lcccc}
+\toprule
+Routing, TF-IDF + LR & O recall & A recall & P recall & Macro F1 \\
+\midrule
+Greedy & 0.143 & 0.100 & 0.059 & \pend{pending} \\
+Beam $K{=}4$, coherence & 0.143 & 0.100 & 0.059 & \pend{pending} \\
+Viterbi, transitions only & \pend{pending} & \pend{pending} & \pend{pending} & \pend{pending} \\
+\quad + prior correction ($\alpha$) & \pend{pending} & \pend{pending} & \pend{pending} & \pend{pending} \\
+\quad + coverage ($\mu$), full & \pend{pending} & \pend{pending} & \pend{pending} & \pend{pending} \\
+Zero-shot GPT-4o-mini & \pend{pending} & \pend{pending} & \pend{pending} & \pend{pending} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Overall section accuracy is high only because Subjective dominates; Subjective recall is 1.000 while O, A and P stay below 0.15. Per-section ROUGE-L for TF-IDF with beam search is S 0.280, O 0.008, A 0.037 and P 0.004. As a standalone classifier, TF-IDF + LR reaches 0.896 section accuracy against 0.723 for BioBERT, which predicts \emph{none} for many Subjective entities and never predicts O, A or P. A sweep of the coherence weight $\lambda \in \{0, 0.5, 2.0\}$ on a 20-dialogue subset rich in O, A and P content gives routing accuracy of 0.394 at every setting, identical to greedy: the classifier is confident enough that the coherence term never changes an assignment.
+
+\textbf{Analysis so far.} The baseline results point to the routing objective as the bottleneck, not the generator. Per-section ROUGE-L for O, A and P is near zero mainly because almost nothing gets routed there, so better generation cannot help until routing improves. Entity routing accuracy by dialogue length was 0.861 for 1 to 5 utterances, 0.731 for 6 to 10, 0.900 for 11 to 20, and 1.000 for 21 or more, though the last bucket has only 4 dialogues. The dip for 6 to 10 utterances suggests mid-length visits mix history and exam content in ways a local classifier separates poorly. The transition model targets that case. Error analysis also identified medications as an ambiguous case, split between current medications in Subjective and new prescriptions in Plan. The speaker-conditioned transition should help there, since new prescriptions are almost always stated by the doctor late in the visit.
+
+\subsection{Remaining Work}
+\begin{enumerate}[label=(\roman*)]
+  \item Estimate the speaker-conditioned transition table and class priors from the training labels, and implement Viterbi over the 32-state augmented space with unit tests against brute-force search on short dialogues.
+  \item Run the ablation in Section 5.3 on the validation split and tune $\alpha$ and $\mu$ for macro F1.
+  \item Run the zero-shot GPT-4o-mini baseline on the validation split as an end-to-end reference.
+  \item Feed the new routing into the existing FLAN-T5 generator and report ROUGE-L and BERTScore per section.
+  \item Evaluate the best configuration once on the MEDIQA test sets, and complete the hallucination spot-check and error analysis by section and dialogue length.
+\end{enumerate}
+
+\section{Code}
+Code is at \url{https://github.com/zubincarvalho/soapnoteproject}. It covers data loading and alignment, the TF-IDF and BioBERT classifiers, FLAN-T5 training, the greedy and beam search routers, evaluation scripts, and the saved validation metrics reported above. The new Viterbi router will go in \texttt{src/search/} with unit tests in \texttt{tests/test\_search.py}.
+
+\section{References}
+\renewcommand{\refname}{}\vspace{-1.2cm}
+\begin{thebibliography}{9}\small
+\bibitem{krishna} K.~Krishna, S.~Khosla, J.~Bigham, Z.~C.~Lipton. Generating SOAP notes from doctor-patient conversations using modular summarization techniques. ACL 2021, pp. 4958--4972.
+\bibitem{mts} A.~Ben Abacha, W.~Yim, Y.~Fan, T.~Lin. An empirical study of clinical note generation from doctor-patient encounters. EACL 2023, pp. 2291--2302.
+\bibitem{mediqa} A.~Ben Abacha et al. Overview of the MEDIQA-Chat 2023 shared tasks on the summarization and generation of doctor-patient conversations. ClinicalNLP 2023.
+\bibitem{notechat} J.~Wang et al. NoteChat: A dataset of synthetic doctor-patient conversations conditioned on clinical notes. arXiv:2310.15959, 2023.
+\bibitem{rouge} C.-Y.~Lin. ROUGE: A package for automatic evaluation of summaries. ACL Workshop on Text Summarization, 2004.
+\bibitem{bertscore} T.~Zhang et al. BERTScore: Evaluating text generation with BERT. ICLR 2020.
+\bibitem{sinsky} C.~Sinsky et al. Allocation of physician time in ambulatory practice. Annals of Internal Medicine, 165(11):753--760, 2016.
+\bibitem{t5} C.~Raffel et al. Exploring the limits of transfer learning with a unified text-to-text transformer. JMLR, 21(140):1--67, 2020.
+\end{thebibliography}
+
+\section{AI-Use Disclosure Statement}
+I used Claude, an AI assistant from Anthropic, to help draft, edit and format this report in LaTeX, and to help structure the routing formulation in Section 3. I used Claude Code to help write and debug parts of the pipeline code. I reviewed all generated text and code, and every reported number comes from my own runs saved in the repository.
+
+\end{document}
