@@ -4,7 +4,7 @@ Work in order. Mark each `[x]` when done and its check passes. Log every run and
 
 ## Setup
 
-- [ ] **T0 Environment.** Create a venv, install `requirements.txt`, run `scripts/download_data.py` and `scripts/preprocess.py`, and run `pytest`.
+- [x] **T0 Environment.** Create a venv, install `requirements.txt`, run `scripts/download_data.py` and `scripts/preprocess.py`, and run `pytest`.
   Check: all existing tests pass. Copy the greedy validation numbers into DEVLOG.md from `results/pipeline/validation_tfidf_greedy_metrics.json`; do not rerun them.
 
 - [ ] **T1 Data audit.** Write `scripts/audit_labels.py`. Over `train` and `validation` it reports:
